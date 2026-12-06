@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Academic XSD – lược đồ cho tài liệu đăng ký học phần xuất từ hệ thống Academic.
+  Phạm vi: cấu trúc (thứ tự, số lần xuất hiện), kiểu dữ liệu, ràng buộc giá trị
+  (pattern, min/max, enumeration) và tính duy nhất trong MỘT tài liệu (xs:unique).
+  Các quy tắc liên quan nhiều trường / nhiều tài liệu / dữ liệu ngoài (ví dụ tổng
+  tín chỉ <= 24) KHÔNG biểu diễn được bằng XSD 1.0 -> xem mục "Quy tắc ngoài XSD".
+-->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns:a="http://ptit.edu.vn/academic"
+           targetNamespace="http://ptit.edu.vn/academic"
+           elementFormDefault="qualified"
+           attributeFormDefault="unqualified">
+
+  <!-- ===================== PHẦN TỬ GỐC ===================== -->
+  <xs:element name="AcademicRegistration" type="a:AcademicRegistrationType">
+    <xs:annotation>
+      <xs:documentation xml:lang="vi">Một lượt đăng ký học phần của một sinh viên trong một học kỳ.</xs:documentation>
+    </xs:annotation>
+
+    <!-- Một học phần không được xuất hiện hai lần trong cùng tài liệu -->
+    <xs:unique name="uniqueCourseInRegistration">
+      <xs:selector xpath="a:Courses/a:Course"/>
+      <xs:field xpath="a:CourseId"/>
+    </xs:unique>
+  </xs:element>
+
+  <!-- ===================== KIỂU PHỨC ===================== -->
+  <xs:complexType name="AcademicRegistrationType">
+    <xs:sequence>
+      <xs:element name="Student"  type="a:StudentType"/>
+      <xs:element name="Semester" type="a:SemesterType"/>
+      <xs:element name="Courses"  type="a:CoursesType"/>
+    </xs:sequence>
+    <xs:attribute name="registrationId" type="a:RegistrationId"     use="required"/>
+    <xs:attribute name="createdAt"      type="xs:dateTime"          use="required"/>
+    <xs:attribute name="status"         type="a:RegistrationStatus" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="StudentType">
+    <xs:sequence>
+      <xs:element name="StudentId" type="a:StudentId"/>
+      <xs:element name="FullName"  type="a:PersonName"/>
+      <xs:element name="Email"     type="a:PtitEmail"/>
+      <xs:element name="Major"     type="a:Major"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="SemesterType">
+    <xs:sequence>
+      <xs:element name="SemesterId"   type="a:SemesterId"/>
+      <xs:element name="SemesterName" type="a:NonEmptyText"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="CoursesType">
+    <xs:sequence>
+      <!-- 1..12 học phần mỗi lượt đăng ký (giới hạn SỐ phần tử, không phải tổng tín chỉ) -->
+      <xs:element name="Course" type="a:CourseType" minOccurs="1" maxOccurs="12"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="CourseType">
+    <xs:sequence>
+      <xs:element name="CourseId"         type="a:CourseId"/>
+      <xs:element name="CourseName"       type="a:NonEmptyText"/>
+      <xs:element name="Credits"          type="a:Credits"/>
+      <xs:element name="TuitionPerCredit" type="a:Money"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <!-- ===================== KIỂU ĐƠN ===================== -->
+  <xs:simpleType name="StudentId">
+    <xs:annotation><xs:documentation xml:lang="vi">Mã sinh viên PTIT, ví dụ B24DCCC130.</xs:documentation></xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:pattern value="B[0-9]{2}[A-Z]{4}[0-9]{3}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="PersonName">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="2"/>
+      <xs:maxLength value="100"/>
+      <xs:pattern value="\p{L}[\p{L} .'\-]*"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="PtitEmail">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Za-z0-9._%+\-]+@([A-Za-z0-9\-]+\.)*ptit\.edu\.vn"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="Major">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Công nghệ thông tin"/>
+      <xs:enumeration value="An toàn thông tin"/>
+      <xs:enumeration value="Khoa học máy tính"/>
+      <xs:enumeration value="Kỹ thuật điện tử viễn thông"/>
+      <xs:enumeration value="Công nghệ đa phương tiện"/>
+      <xs:enumeration value="Marketing số"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="SemesterId">
+    <xs:annotation><xs:documentation xml:lang="vi">YYYYT: năm bắt đầu năm học + số học kỳ (1-3). Ví dụ 20261.</xs:documentation></xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:pattern value="20[0-9]{2}[1-3]"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="CourseId">
+    <xs:annotation><xs:documentation xml:lang="vi">Mã học phần: 3 chữ cái + 4 chữ số, ví dụ INT1448.</xs:documentation></xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Z]{3}[0-9]{4}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="Credits">
+    <xs:restriction base="xs:integer">
+      <xs:minInclusive value="1"/>
+      <xs:maxInclusive value="6"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="Money">
+    <xs:annotation><xs:documentation xml:lang="vi">Số tiền VND, lớn hơn 0, tối đa 2 chữ số thập phân.</xs:documentation></xs:annotation>
+    <xs:restriction base="xs:decimal">
+      <xs:minExclusive value="0"/>
+      <xs:totalDigits value="12"/>
+      <xs:fractionDigits value="2"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="RegistrationId">
+    <xs:annotation><xs:documentation xml:lang="vi">REG + yyyymmdd + số thứ tự 4 chữ số, ví dụ REG202608200001.</xs:documentation></xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:pattern value="REG[0-9]{12}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="RegistrationStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="PENDING"/>
+      <xs:enumeration value="APPROVED"/>
+      <xs:enumeration value="REJECTED"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="NonEmptyText">
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1"/>
+      <xs:maxLength value="200"/>
+    </xs:restriction>
+  </xs:simpleType>
+</xs:schema>

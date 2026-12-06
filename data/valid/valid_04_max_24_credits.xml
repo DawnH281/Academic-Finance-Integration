@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- HỢP LỆ: biên trên nghiệp vụ – đúng 24 tín chỉ (9 học phần), học kỳ 2 năm học 2025-2026. -->
+<a:AcademicRegistration xmlns:a="http://ptit.edu.vn/academic"
+    registrationId="REG202601120007" createdAt="2026-01-12T09:30:00+07:00" status="APPROVED">
+  <a:Student>
+    <a:StudentId>B23DCKH112</a:StudentId>
+    <a:FullName>Nguyễn Minh Châu</a:FullName>
+    <a:Email>b23dckh112@stu.ptit.edu.vn</a:Email>
+    <a:Major>Khoa học máy tính</a:Major>
+  </a:Student>
+  <a:Semester>
+    <a:SemesterId>20252</a:SemesterId>
+    <a:SemesterName>Học kỳ 2 năm học 2025-2026</a:SemesterName>
+  </a:Semester>
+  <a:Courses>
+    <a:Course>
+      <a:CourseId>INT1306</a:CourseId>
+      <a:CourseName>Cấu trúc dữ liệu và giải thuật</a:CourseName>
+      <a:Credits>3</a:Credits>
+      <a:TuitionPerCredit>480000</a:TuitionPerCredit>
+    </a:Course>
+    <a:Course>
+      <a:CourseId>INT1313</a:CourseId>
+      <a:CourseName>Cơ sở dữ liệu</a:CourseName>
+      <a:Credits>3</a:Credits>
+      <a:TuitionPerCredit>480000</a:TuitionPerCredit>
+    </a:Course>
+    <a:Course>
+      <a:CourseId>INT1332</a:CourseId>
+      <a:CourseName>Lập trình hướng đối tượng</a:CourseName>
+      <a:Credits>3</a:Credits>
+      <a:TuitionPerCredit>480000</a:TuitionPerCredit>
+    </a:Course>
+    <a:Course>
+      <a:CourseId>INT1336</a:CourseId>
+      <a:CourseName>Mạng máy tính</a:CourseName>
+      <a:Credits>3</a:Credits>
+      <a:TuitionPerCredit>480000</a:TuitionPerCredit>
+    </a:Course>
+    <a:Course>
+      <a:CourseId>BAS1217</a:CourseId>
+      <a:CourseName>Toán rời rạc 1</a:CourseName>
+      <a:Credits>3</a:Credits>
+      <a:TuitionPerCredit>400000</a:TuitionPerCredit>
+    </a:Course>
+    <a:Course>
+      <a:CourseId>BAS1201</a:CourseId>
+      <a:CourseName>Giải tích 1</a:CourseName>
+      <a:Credits>3</a:Credits>
+      <a:TuitionPerCredit>400000</a:TuitionPerCredit>
+    </a:Course>
+    <a:Course>
+      <a:CourseId>ELE1330</a:CourseId>
+      <a:CourseName>Xử lý tín hiệu số</a:CourseName>
+      <a:Credits>3</a:Credits>
+      <a:TuitionPerCredit>450000</a:TuitionPerCredit>
+    </a:Course>
+    <a:Course>
+      <a:CourseId>INT1450</a:CourseId>
+      <a:CourseName>Thực hành lập trình Python</a:CourseName>
+      <a:Credits>2</a:Credits>
+      <a:TuitionPerCredit>560000</a:TuitionPerCredit>
+    </a:Course>
+    <a:Course>
+      <a:CourseId>SKD1108</a:CourseId>
+      <a:CourseName>Kỹ năng làm việc nhóm</a:CourseName>
+      <a:Credits>1</a:Credits>
+      <a:TuitionPerCredit>350000</a:TuitionPerCredit>
+    </a:Course>
+  </a:Courses>
+</a:AcademicRegistration>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- HỢP LỆ: đơn giá viết dạng thập phân (450000.00) và số nguyên – cùng giá trị xs:decimal (11 tín chỉ). -->
+<a:AcademicRegistration xmlns:a="http://ptit.edu.vn/academic"
+    registrationId="REG202608220004" createdAt="2026-08-22T10:20:45+07:00" status="APPROVED">
+  <a:Student>
+    <a:StudentId>B24DCDT201</a:StudentId>
+    <a:FullName>Vũ Hải Đăng</a:FullName>
+    <a:Email>b24dcdt201@stu.ptit.edu.vn</a:Email>
+    <a:Major>Kỹ thuật điện tử viễn thông</a:Major>
+  </a:Student>
+  <a:Semester>
+    <a:SemesterId>20261</a:SemesterId>
+    <a:SemesterName>Học kỳ 1 năm học 2026-2027</a:SemesterName>
+  </a:Semester>
+  <a:Courses>
+    <a:Course>
+      <a:CourseId>ELE1330</a:CourseId>
+      <a:CourseName>Xử lý tín hiệu số</a:CourseName>
+      <a:Credits>3</a:Credits>
+      <a:TuitionPerCredit>450000.00</a:TuitionPerCredit>
+    </a:Course>
+    <a:Course>
+      <a:CourseId>BAS1217</a:CourseId>
+      <a:CourseName>Toán rời rạc 1</a:CourseName>
+      <a:Credits>3</a:Credits>
+      <a:TuitionPerCredit>400000.00</a:TuitionPerCredit>
+    </a:Course>
+    <a:Course>
+      <a:CourseId>INT1340</a:CourseId>
+      <a:CourseName>Nhập môn công nghệ phần mềm</a:CourseName>
+      <a:Credits>3</a:Credits>
+      <a:TuitionPerCredit>450000.00</a:TuitionPerCredit>
+    </a:Course>
+    <a:Course>
+      <a:CourseId>BAS1204</a:CourseId>
+      <a:CourseName>Xác suất thống kê</a:CourseName>
+      <a:Credits>2</a:Credits>
+      <a:TuitionPerCredit>400000</a:TuitionPerCredit>
+    </a:Course>
+  </a:Courses>
+</a:AcademicRegistration>

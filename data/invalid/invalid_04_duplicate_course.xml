@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- KHÔNG HỢP LỆ (xs:unique): học phần INT1313 xuất hiện hai lần trong cùng tài liệu. -->
+<a:AcademicRegistration xmlns:a="http://ptit.edu.vn/academic"
+    registrationId="REG202608230104" createdAt="2026-08-23T08:15:00+07:00" status="APPROVED">
+  <a:Student>
+    <a:StudentId>B24DCCC130</a:StudentId>
+    <a:FullName>Trần Văn Hoàng</a:FullName>
+    <a:Email>b24dccc130@stu.ptit.edu.vn</a:Email>
+    <a:Major>Công nghệ thông tin</a:Major>
+  </a:Student>
+  <a:Semester>
+    <a:SemesterId>20261</a:SemesterId>
+    <a:SemesterName>Học kỳ 1 năm học 2026-2027</a:SemesterName>
+  </a:Semester>
+  <a:Courses>
+    <a:Course>
+      <a:CourseId>INT1313</a:CourseId>
+      <a:CourseName>Cơ sở dữ liệu</a:CourseName>
+      <a:Credits>3</a:Credits>
+      <a:TuitionPerCredit>480000</a:TuitionPerCredit>
+    </a:Course>
+    <a:Course>
+      <a:CourseId>INT1448</a:CourseId>
+      <a:CourseName>Tích hợp hệ thống</a:CourseName>
+      <a:Credits>3</a:Credits>
+      <a:TuitionPerCredit>520000</a:TuitionPerCredit>
+    </a:Course>
+    <a:Course>
+      <a:CourseId>INT1313</a:CourseId>
+      <a:CourseName>Cơ sở dữ liệu</a:CourseName>
+      <a:Credits>3</a:Credits>
+      <a:TuitionPerCredit>480000</a:TuitionPerCredit>
+    </a:Course>
+  </a:Courses>
+</a:AcademicRegistration>

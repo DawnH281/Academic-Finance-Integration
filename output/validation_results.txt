@@ -1,0 +1,231 @@
+KẾT QUẢ KIỂM THỬ – Academic ⇄ Finance XML Lab
+Thời điểm chạy: 2026-12-06T21:32:09+07:00
+Đúng kỳ vọng: 15/15 tài liệu
+
+==============================================================================
+[Hợp lệ] data/valid/valid_01_tran_van_hoang.xml
+Kỳ vọng: Pipeline chạy hết, không lỗi  →  ĐÚNG KỲ VỌNG
+  1. Parse XML            PASS  Tài liệu well-formed (đúng cú pháp XML).
+  2. Academic XSD         PASS  Hợp lệ theo academic.xsd.
+  3. Quy tắc nghiệp vụ    PASS  Đạt cả 4 quy tắc nghiệp vụ.
+       - BR-01 PASS Tổng tín chỉ trong học kỳ ≤ 24 – Tổng tín chỉ đăng ký = 13 (trong trần 24).
+       - BR-02 PASS SemesterId khớp SemesterName – Khớp: «Học kỳ 1 năm học 2026-2027».
+       - BR-03 PASS Học phần khớp danh mục (tên, tín chỉ, đơn giá) – Tất cả 5 học phần khớp danh mục.
+       - BR-04 PASS Chỉ đăng ký APPROVED mới được lập hóa đơn – Trạng thái = APPROVED.
+  4. XSLT                 PASS  Đã tạo Finance XML (2026 byte).
+  5. Finance XSD          PASS  Hợp lệ theo finance.xsd.
+  6. Đối soát số tiền     PASS  Đạt cả 5 phép đối soát.
+       - RC-01 PASS Amount = Quantity × UnitPrice (từng dòng) – Đúng cho 5 dòng.
+       - RC-02 PASS TotalAmount = Σ Amount – TotalAmount = 6350000.00 ; Σ Amount = 6350000.00.
+       - RC-03 PASS TotalQuantity = Σ Quantity – TotalQuantity = 13 ; Σ Quantity = 13.
+       - RC-04 PASS Số dòng hóa đơn = số học phần nguồn – 5 học phần → 5 dòng.
+       - RC-05 PASS Mã khách hàng và mã đăng ký nguồn được bảo toàn – CustomerCode/StudentId và sourceRegistrationId trùng nhau.
+  Finance XML: output/finance/valid_01_tran_van_hoang.finance.xml
+
+==============================================================================
+[Hợp lệ] data/valid/valid_02_single_course.xml
+Kỳ vọng: Pipeline chạy hết, không lỗi  →  ĐÚNG KỲ VỌNG
+  1. Parse XML            PASS  Tài liệu well-formed (đúng cú pháp XML).
+  2. Academic XSD         PASS  Hợp lệ theo academic.xsd.
+  3. Quy tắc nghiệp vụ    PASS  Đạt cả 4 quy tắc nghiệp vụ.
+       - BR-01 PASS Tổng tín chỉ trong học kỳ ≤ 24 – Tổng tín chỉ đăng ký = 3 (trong trần 24).
+       - BR-02 PASS SemesterId khớp SemesterName – Khớp: «Học kỳ 1 năm học 2026-2027».
+       - BR-03 PASS Học phần khớp danh mục (tên, tín chỉ, đơn giá) – Tất cả 1 học phần khớp danh mục.
+       - BR-04 PASS Chỉ đăng ký APPROVED mới được lập hóa đơn – Trạng thái = APPROVED.
+  4. XSLT                 PASS  Đã tạo Finance XML (970 byte).
+  5. Finance XSD          PASS  Hợp lệ theo finance.xsd.
+  6. Đối soát số tiền     PASS  Đạt cả 5 phép đối soát.
+       - RC-01 PASS Amount = Quantity × UnitPrice (từng dòng) – Đúng cho 1 dòng.
+       - RC-02 PASS TotalAmount = Σ Amount – TotalAmount = 1350000.00 ; Σ Amount = 1350000.00.
+       - RC-03 PASS TotalQuantity = Σ Quantity – TotalQuantity = 3 ; Σ Quantity = 3.
+       - RC-04 PASS Số dòng hóa đơn = số học phần nguồn – 1 học phần → 1 dòng.
+       - RC-05 PASS Mã khách hàng và mã đăng ký nguồn được bảo toàn – CustomerCode/StudentId và sourceRegistrationId trùng nhau.
+  Finance XML: output/finance/valid_02_single_course.finance.xml
+
+==============================================================================
+[Hợp lệ] data/valid/valid_03_six_courses_mixed_price.xml
+Kỳ vọng: Pipeline chạy hết, không lỗi  →  ĐÚNG KỲ VỌNG
+  1. Parse XML            PASS  Tài liệu well-formed (đúng cú pháp XML).
+  2. Academic XSD         PASS  Hợp lệ theo academic.xsd.
+  3. Quy tắc nghiệp vụ    PASS  Đạt cả 4 quy tắc nghiệp vụ.
+       - BR-01 PASS Tổng tín chỉ trong học kỳ ≤ 24 – Tổng tín chỉ đăng ký = 13 (trong trần 24).
+       - BR-02 PASS SemesterId khớp SemesterName – Khớp: «Học kỳ 1 năm học 2026-2027».
+       - BR-03 PASS Học phần khớp danh mục (tên, tín chỉ, đơn giá) – Tất cả 6 học phần khớp danh mục.
+       - BR-04 PASS Chỉ đăng ký APPROVED mới được lập hóa đơn – Trạng thái = APPROVED.
+  4. XSLT                 PASS  Đã tạo Finance XML (2270 byte).
+  5. Finance XSD          PASS  Hợp lệ theo finance.xsd.
+  6. Đối soát số tiền     PASS  Đạt cả 5 phép đối soát.
+       - RC-01 PASS Amount = Quantity × UnitPrice (từng dòng) – Đúng cho 6 dòng.
+       - RC-02 PASS TotalAmount = Σ Amount – TotalAmount = 5910000.00 ; Σ Amount = 5910000.00.
+       - RC-03 PASS TotalQuantity = Σ Quantity – TotalQuantity = 13 ; Σ Quantity = 13.
+       - RC-04 PASS Số dòng hóa đơn = số học phần nguồn – 6 học phần → 6 dòng.
+       - RC-05 PASS Mã khách hàng và mã đăng ký nguồn được bảo toàn – CustomerCode/StudentId và sourceRegistrationId trùng nhau.
+  Finance XML: output/finance/valid_03_six_courses_mixed_price.finance.xml
+
+==============================================================================
+[Hợp lệ] data/valid/valid_04_max_24_credits.xml
+Kỳ vọng: Pipeline chạy hết, không lỗi  →  ĐÚNG KỲ VỌNG
+  1. Parse XML            PASS  Tài liệu well-formed (đúng cú pháp XML).
+  2. Academic XSD         PASS  Hợp lệ theo academic.xsd.
+  3. Quy tắc nghiệp vụ    PASS  Đạt cả 4 quy tắc nghiệp vụ.
+       - BR-01 PASS Tổng tín chỉ trong học kỳ ≤ 24 – Tổng tín chỉ đăng ký = 24 (trong trần 24).
+       - BR-02 PASS SemesterId khớp SemesterName – Khớp: «Học kỳ 2 năm học 2025-2026».
+       - BR-03 PASS Học phần khớp danh mục (tên, tín chỉ, đơn giá) – Tất cả 9 học phần khớp danh mục.
+       - BR-04 PASS Chỉ đăng ký APPROVED mới được lập hóa đơn – Trạng thái = APPROVED.
+  4. XSLT                 PASS  Đã tạo Finance XML (3088 byte).
+  5. Finance XSD          PASS  Hợp lệ theo finance.xsd.
+  6. Đối soát số tiền     PASS  Đạt cả 5 phép đối soát.
+       - RC-01 PASS Amount = Quantity × UnitPrice (từng dòng) – Đúng cho 9 dòng.
+       - RC-02 PASS TotalAmount = Σ Amount – TotalAmount = 10980000.00 ; Σ Amount = 10980000.00.
+       - RC-03 PASS TotalQuantity = Σ Quantity – TotalQuantity = 24 ; Σ Quantity = 24.
+       - RC-04 PASS Số dòng hóa đơn = số học phần nguồn – 9 học phần → 9 dòng.
+       - RC-05 PASS Mã khách hàng và mã đăng ký nguồn được bảo toàn – CustomerCode/StudentId và sourceRegistrationId trùng nhau.
+  Finance XML: output/finance/valid_04_max_24_credits.finance.xml
+
+==============================================================================
+[Hợp lệ] data/valid/valid_05_decimal_lexical_forms.xml
+Kỳ vọng: Pipeline chạy hết, không lỗi  →  ĐÚNG KỲ VỌNG
+  1. Parse XML            PASS  Tài liệu well-formed (đúng cú pháp XML).
+  2. Academic XSD         PASS  Hợp lệ theo academic.xsd.
+  3. Quy tắc nghiệp vụ    PASS  Đạt cả 4 quy tắc nghiệp vụ.
+       - BR-01 PASS Tổng tín chỉ trong học kỳ ≤ 24 – Tổng tín chỉ đăng ký = 11 (trong trần 24).
+       - BR-02 PASS SemesterId khớp SemesterName – Khớp: «Học kỳ 1 năm học 2026-2027».
+       - BR-03 PASS Học phần khớp danh mục (tên, tín chỉ, đơn giá) – Tất cả 4 học phần khớp danh mục.
+       - BR-04 PASS Chỉ đăng ký APPROVED mới được lập hóa đơn – Trạng thái = APPROVED.
+  4. XSLT                 PASS  Đã tạo Finance XML (1759 byte).
+  5. Finance XSD          PASS  Hợp lệ theo finance.xsd.
+  6. Đối soát số tiền     PASS  Đạt cả 5 phép đối soát.
+       - RC-01 PASS Amount = Quantity × UnitPrice (từng dòng) – Đúng cho 4 dòng.
+       - RC-02 PASS TotalAmount = Σ Amount – TotalAmount = 4700000.00 ; Σ Amount = 4700000.00.
+       - RC-03 PASS TotalQuantity = Σ Quantity – TotalQuantity = 11 ; Σ Quantity = 11.
+       - RC-04 PASS Số dòng hóa đơn = số học phần nguồn – 4 học phần → 4 dòng.
+       - RC-05 PASS Mã khách hàng và mã đăng ký nguồn được bảo toàn – CustomerCode/StudentId và sourceRegistrationId trùng nhau.
+  Finance XML: output/finance/valid_05_decimal_lexical_forms.finance.xml
+
+==============================================================================
+[Không hợp lệ] data/invalid/invalid_01_missing_email.xml
+Kỳ vọng: Bị từ chối ở Parse hoặc Academic XSD  →  ĐÚNG KỲ VỌNG
+  1. Parse XML            PASS  Tài liệu well-formed (đúng cú pháp XML).
+  2. Academic XSD         FAIL  Vi phạm 1 ràng buộc của academic.xsd.
+       - dòng 8: Element 'a:Major': This element is not expected. Expected is ( a:Email ).
+         → Sai thứ tự hoặc thiếu phần tử bắt buộc (xs:sequence).
+  3. Quy tắc nghiệp vụ    SKIP  Bỏ qua vì bước trước đó thất bại.
+  4. XSLT                 SKIP  Bỏ qua vì bước trước đó thất bại.
+  5. Finance XSD          SKIP  Bỏ qua vì bước trước đó thất bại.
+  6. Đối soát số tiền     SKIP  Bỏ qua vì bước trước đó thất bại.
+
+==============================================================================
+[Không hợp lệ] data/invalid/invalid_02_credits_out_of_range.xml
+Kỳ vọng: Bị từ chối ở Parse hoặc Academic XSD  →  ĐÚNG KỲ VỌNG
+  1. Parse XML            PASS  Tài liệu well-formed (đúng cú pháp XML).
+  2. Academic XSD         FAIL  Vi phạm 1 ràng buộc của academic.xsd.
+       - dòng 19: Element 'a:Credits': [facet 'maxInclusive'] The value '9' is greater than the maximum value allowed ('6').
+         → Giá trị nằm ngoài miền cho phép (facet min/max).
+  3. Quy tắc nghiệp vụ    SKIP  Bỏ qua vì bước trước đó thất bại.
+  4. XSLT                 SKIP  Bỏ qua vì bước trước đó thất bại.
+  5. Finance XSD          SKIP  Bỏ qua vì bước trước đó thất bại.
+  6. Đối soát số tiền     SKIP  Bỏ qua vì bước trước đó thất bại.
+
+==============================================================================
+[Không hợp lệ] data/invalid/invalid_03_bad_decimal.xml
+Kỳ vọng: Bị từ chối ở Parse hoặc Academic XSD  →  ĐÚNG KỲ VỌNG
+  1. Parse XML            PASS  Tài liệu well-formed (đúng cú pháp XML).
+  2. Academic XSD         FAIL  Vi phạm 1 ràng buộc của academic.xsd.
+       - dòng 20: Element 'a:TuitionPerCredit': '520.000đ' is not a valid value of the atomic type 'a:Money'.
+         → Giá trị sai kiểu dữ liệu hoặc vi phạm facet của kiểu.
+  3. Quy tắc nghiệp vụ    SKIP  Bỏ qua vì bước trước đó thất bại.
+  4. XSLT                 SKIP  Bỏ qua vì bước trước đó thất bại.
+  5. Finance XSD          SKIP  Bỏ qua vì bước trước đó thất bại.
+  6. Đối soát số tiền     SKIP  Bỏ qua vì bước trước đó thất bại.
+
+==============================================================================
+[Không hợp lệ] data/invalid/invalid_04_duplicate_course.xml
+Kỳ vọng: Bị từ chối ở Parse hoặc Academic XSD  →  ĐÚNG KỲ VỌNG
+  1. Parse XML            PASS  Tài liệu well-formed (đúng cú pháp XML).
+  2. Academic XSD         FAIL  Vi phạm 1 ràng buộc của academic.xsd.
+       - dòng 28: Element 'a:Course': Duplicate key-sequence ['INT1313'] in unique identity-constraint 'a:uniqueCourseInRegistration'.
+         → Vi phạm xs:unique: giá trị bị trùng trong cùng tài liệu.
+  3. Quy tắc nghiệp vụ    SKIP  Bỏ qua vì bước trước đó thất bại.
+  4. XSLT                 SKIP  Bỏ qua vì bước trước đó thất bại.
+  5. Finance XSD          SKIP  Bỏ qua vì bước trước đó thất bại.
+  6. Đối soát số tiền     SKIP  Bỏ qua vì bước trước đó thất bại.
+
+==============================================================================
+[Không hợp lệ] data/invalid/invalid_05_wrong_namespace.xml
+Kỳ vọng: Bị từ chối ở Parse hoặc Academic XSD  →  ĐÚNG KỲ VỌNG
+  1. Parse XML            PASS  Tài liệu well-formed (đúng cú pháp XML).
+  2. Academic XSD         FAIL  Vi phạm 1 ràng buộc của academic.xsd.
+       - dòng 4: Element '{http://ptit.edu.vn/academic/v2}AcademicRegistration': No matching global declaration available for the validation root.
+         → Phần tử gốc/namespace không được lược đồ khai báo.
+  3. Quy tắc nghiệp vụ    SKIP  Bỏ qua vì bước trước đó thất bại.
+  4. XSLT                 SKIP  Bỏ qua vì bước trước đó thất bại.
+  5. Finance XSD          SKIP  Bỏ qua vì bước trước đó thất bại.
+  6. Đối soát số tiền     SKIP  Bỏ qua vì bước trước đó thất bại.
+
+==============================================================================
+[Không hợp lệ] data/invalid/invalid_06_not_well_formed.xml
+Kỳ vọng: Bị từ chối ở Parse hoặc Academic XSD  →  ĐÚNG KỲ VỌNG
+  1. Parse XML            FAIL  Tài liệu không well-formed – parser dừng, chưa thể kiểm tra XSD.
+       - dòng 19: Opening and ending tag mismatch: Credits line 19 and Credit
+         → Thẻ đóng không khớp thẻ mở – XML không well-formed.
+  2. Academic XSD         SKIP  Bỏ qua vì bước trước đó thất bại.
+  3. Quy tắc nghiệp vụ    SKIP  Bỏ qua vì bước trước đó thất bại.
+  4. XSLT                 SKIP  Bỏ qua vì bước trước đó thất bại.
+  5. Finance XSD          SKIP  Bỏ qua vì bước trước đó thất bại.
+  6. Đối soát số tiền     SKIP  Bỏ qua vì bước trước đó thất bại.
+
+==============================================================================
+[Hợp lệ XSD – vi phạm nghiệp vụ] data/business_rules/rule_01_over_24_credits.xml
+Kỳ vọng: Qua XSD nhưng bị chặn ở quy tắc nghiệp vụ  →  ĐÚNG KỲ VỌNG
+  1. Parse XML            PASS  Tài liệu well-formed (đúng cú pháp XML).
+  2. Academic XSD         PASS  Hợp lệ theo academic.xsd.
+  3. Quy tắc nghiệp vụ    FAIL  Vi phạm 1/4 quy tắc nghiệp vụ mà XSD không kiểm tra được. Pipeline dừng, không lập hóa đơn.
+       - BR-01 FAIL Tổng tín chỉ trong học kỳ ≤ 24 – Tổng tín chỉ đăng ký = 27 (vượt trần 24).
+       - BR-02 PASS SemesterId khớp SemesterName – Khớp: «Học kỳ 1 năm học 2026-2027».
+       - BR-03 PASS Học phần khớp danh mục (tên, tín chỉ, đơn giá) – Tất cả 9 học phần khớp danh mục.
+       - BR-04 PASS Chỉ đăng ký APPROVED mới được lập hóa đơn – Trạng thái = APPROVED.
+  4. XSLT                 SKIP  Bỏ qua vì bước trước đó thất bại.
+  5. Finance XSD          SKIP  Bỏ qua vì bước trước đó thất bại.
+  6. Đối soát số tiền     SKIP  Bỏ qua vì bước trước đó thất bại.
+
+==============================================================================
+[Hợp lệ XSD – vi phạm nghiệp vụ] data/business_rules/rule_02_semester_mismatch.xml
+Kỳ vọng: Qua XSD nhưng bị chặn ở quy tắc nghiệp vụ  →  ĐÚNG KỲ VỌNG
+  1. Parse XML            PASS  Tài liệu well-formed (đúng cú pháp XML).
+  2. Academic XSD         PASS  Hợp lệ theo academic.xsd.
+  3. Quy tắc nghiệp vụ    FAIL  Vi phạm 1/4 quy tắc nghiệp vụ mà XSD không kiểm tra được. Pipeline dừng, không lập hóa đơn.
+       - BR-01 PASS Tổng tín chỉ trong học kỳ ≤ 24 – Tổng tín chỉ đăng ký = 6 (trong trần 24).
+       - BR-02 FAIL SemesterId khớp SemesterName – SemesterId 20261 tương ứng «Học kỳ 1 năm học 2026-2027» nhưng tài liệu ghi «Học kỳ 2 năm học 2025-2026».
+       - BR-03 PASS Học phần khớp danh mục (tên, tín chỉ, đơn giá) – Tất cả 2 học phần khớp danh mục.
+       - BR-04 PASS Chỉ đăng ký APPROVED mới được lập hóa đơn – Trạng thái = APPROVED.
+  4. XSLT                 SKIP  Bỏ qua vì bước trước đó thất bại.
+  5. Finance XSD          SKIP  Bỏ qua vì bước trước đó thất bại.
+  6. Đối soát số tiền     SKIP  Bỏ qua vì bước trước đó thất bại.
+
+==============================================================================
+[Hợp lệ XSD – vi phạm nghiệp vụ] data/business_rules/rule_03_price_not_in_catalog.xml
+Kỳ vọng: Qua XSD nhưng bị chặn ở quy tắc nghiệp vụ  →  ĐÚNG KỲ VỌNG
+  1. Parse XML            PASS  Tài liệu well-formed (đúng cú pháp XML).
+  2. Academic XSD         PASS  Hợp lệ theo academic.xsd.
+  3. Quy tắc nghiệp vụ    FAIL  Vi phạm 1/4 quy tắc nghiệp vụ mà XSD không kiểm tra được. Pipeline dừng, không lập hóa đơn.
+       - BR-01 PASS Tổng tín chỉ trong học kỳ ≤ 24 – Tổng tín chỉ đăng ký = 9 (trong trần 24).
+       - BR-02 PASS SemesterId khớp SemesterName – Khớp: «Học kỳ 1 năm học 2026-2027».
+       - BR-03 FAIL Học phần khớp danh mục (tên, tín chỉ, đơn giá) – INT1313 sai đơn giá 150000 (danh mục: 480000); INT9999 không có trong danh mục.
+       - BR-04 PASS Chỉ đăng ký APPROVED mới được lập hóa đơn – Trạng thái = APPROVED.
+  4. XSLT                 SKIP  Bỏ qua vì bước trước đó thất bại.
+  5. Finance XSD          SKIP  Bỏ qua vì bước trước đó thất bại.
+  6. Đối soát số tiền     SKIP  Bỏ qua vì bước trước đó thất bại.
+
+==============================================================================
+[Hợp lệ XSD – vi phạm nghiệp vụ] data/business_rules/rule_04_registration_pending.xml
+Kỳ vọng: Qua XSD nhưng bị chặn ở quy tắc nghiệp vụ  →  ĐÚNG KỲ VỌNG
+  1. Parse XML            PASS  Tài liệu well-formed (đúng cú pháp XML).
+  2. Academic XSD         PASS  Hợp lệ theo academic.xsd.
+  3. Quy tắc nghiệp vụ    FAIL  Vi phạm 1/4 quy tắc nghiệp vụ mà XSD không kiểm tra được. Pipeline dừng, không lập hóa đơn.
+       - BR-01 PASS Tổng tín chỉ trong học kỳ ≤ 24 – Tổng tín chỉ đăng ký = 6 (trong trần 24).
+       - BR-02 PASS SemesterId khớp SemesterName – Khớp: «Học kỳ 1 năm học 2026-2027».
+       - BR-03 PASS Học phần khớp danh mục (tên, tín chỉ, đơn giá) – Tất cả 2 học phần khớp danh mục.
+       - BR-04 FAIL Chỉ đăng ký APPROVED mới được lập hóa đơn – Trạng thái = PENDING.
+  4. XSLT                 SKIP  Bỏ qua vì bước trước đó thất bại.
+  5. Finance XSD          SKIP  Bỏ qua vì bước trước đó thất bại.
+  6. Đối soát số tiền     SKIP  Bỏ qua vì bước trước đó thất bại.

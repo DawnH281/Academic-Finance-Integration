@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<f:FinanceInvoice xmlns:f="http://ptit.edu.vn/finance" invoiceId="INV-B23DCKH112-20252" sourceRegistrationId="REG202601120007" currency="VND" issueDate="2026-01-12">
+  <f:Customer>
+    <f:CustomerCode>B23DCKH112</f:CustomerCode>
+    <f:CustomerName>Nguyễn Minh Châu</f:CustomerName>
+    <f:ContactEmail>b23dckh112@stu.ptit.edu.vn</f:ContactEmail>
+  </f:Customer>
+  <f:BillingPeriod code="20252">Học kỳ 2 năm học 2025-2026</f:BillingPeriod>
+  <f:LineItems>
+    <f:Line no="1">
+      <f:ItemCode>INT1306</f:ItemCode>
+      <f:Description>Cấu trúc dữ liệu và giải thuật</f:Description>
+      <f:Quantity unit="credit">3</f:Quantity>
+      <f:UnitPrice>480000.00</f:UnitPrice>
+      <f:Amount>1440000.00</f:Amount>
+    </f:Line>
+    <f:Line no="2">
+      <f:ItemCode>INT1313</f:ItemCode>
+      <f:Description>Cơ sở dữ liệu</f:Description>
+      <f:Quantity unit="credit">3</f:Quantity>
+      <f:UnitPrice>480000.00</f:UnitPrice>
+      <f:Amount>1440000.00</f:Amount>
+    </f:Line>
+    <f:Line no="3">
+      <f:ItemCode>INT1332</f:ItemCode>
+      <f:Description>Lập trình hướng đối tượng</f:Description>
+      <f:Quantity unit="credit">3</f:Quantity>
+      <f:UnitPrice>480000.00</f:UnitPrice>
+      <f:Amount>1440000.00</f:Amount>
+    </f:Line>
+    <f:Line no="4">
+      <f:ItemCode>INT1336</f:ItemCode>
+      <f:Description>Mạng máy tính</f:Description>
+      <f:Quantity unit="credit">3</f:Quantity>
+      <f:UnitPrice>480000.00</f:UnitPrice>
+      <f:Amount>1440000.00</f:Amount>
+    </f:Line>
+    <f:Line no="5">
+      <f:ItemCode>BAS1217</f:ItemCode>
+      <f:Description>Toán rời rạc 1</f:Description>
+      <f:Quantity unit="credit">3</f:Quantity>
+      <f:UnitPrice>400000.00</f:UnitPrice>
+      <f:Amount>1200000.00</f:Amount>
+    </f:Line>
+    <f:Line no="6">
+      <f:ItemCode>BAS1201</f:ItemCode>
+      <f:Description>Giải tích 1</f:Description>
+      <f:Quantity unit="credit">3</f:Quantity>
+      <f:UnitPrice>400000.00</f:UnitPrice>
+      <f:Amount>1200000.00</f:Amount>
+    </f:Line>
+    <f:Line no="7">
+      <f:ItemCode>ELE1330</f:ItemCode>
+      <f:Description>Xử lý tín hiệu số</f:Description>
+      <f:Quantity unit="credit">3</f:Quantity>
+      <f:UnitPrice>450000.00</f:UnitPrice>
+      <f:Amount>1350000.00</f:Amount>
+    </f:Line>
+    <f:Line no="8">
+      <f:ItemCode>INT1450</f:ItemCode>
+      <f:Description>Thực hành lập trình Python</f:Description>
+      <f:Quantity unit="credit">2</f:Quantity>
+      <f:UnitPrice>560000.00</f:UnitPrice>
+      <f:Amount>1120000.00</f:Amount>
+    </f:Line>
+    <f:Line no="9">
+      <f:ItemCode>SKD1108</f:ItemCode>
+      <f:Description>Kỹ năng làm việc nhóm</f:Description>
+      <f:Quantity unit="credit">1</f:Quantity>
+      <f:UnitPrice>350000.00</f:UnitPrice>
+      <f:Amount>350000.00</f:Amount>
+    </f:Line>
+  </f:LineItems>
+  <f:Summary>
+    <f:TotalQuantity>24</f:TotalQuantity>
+    <f:TotalAmount>10980000.00</f:TotalAmount>
+  </f:Summary>
+  <f:PaymentStatus>UNPAID</f:PaymentStatus>
+</f:FinanceInvoice>

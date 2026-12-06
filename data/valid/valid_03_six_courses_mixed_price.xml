@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- HỢP LỆ: 6 học phần, 5 mức đơn giá khác nhau, có học phần 1 tín chỉ (13 tín chỉ). -->
+<a:AcademicRegistration xmlns:a="http://ptit.edu.vn/academic"
+    registrationId="REG202608210003" createdAt="2026-08-21T14:40:00+07:00" status="APPROVED">
+  <a:Student>
+    <a:StudentId>B24DCAT087</a:StudentId>
+    <a:FullName>Phạm Quốc Bảo</a:FullName>
+    <a:Email>b24dcat087@stu.ptit.edu.vn</a:Email>
+    <a:Major>An toàn thông tin</a:Major>
+  </a:Student>
+  <a:Semester>
+    <a:SemesterId>20261</a:SemesterId>
+    <a:SemesterName>Học kỳ 1 năm học 2026-2027</a:SemesterName>
+  </a:Semester>
+  <a:Courses>
+    <a:Course>
+      <a:CourseId>INT1336</a:CourseId>
+      <a:CourseName>Mạng máy tính</a:CourseName>
+      <a:Credits>3</a:Credits>
+      <a:TuitionPerCredit>480000</a:TuitionPerCredit>
+    </a:Course>
+    <a:Course>
+      <a:CourseId>INT1313</a:CourseId>
+      <a:CourseName>Cơ sở dữ liệu</a:CourseName>
+      <a:Credits>3</a:Credits>
+      <a:TuitionPerCredit>480000</a:TuitionPerCredit>
+    </a:Course>
+    <a:Course>
+      <a:CourseId>BAS1204</a:CourseId>
+      <a:CourseName>Xác suất thống kê</a:CourseName>
+      <a:Credits>2</a:Credits>
+      <a:TuitionPerCredit>400000</a:TuitionPerCredit>
+    </a:Course>
+    <a:Course>
+      <a:CourseId>MAN1201</a:CourseId>
+      <a:CourseName>Kinh tế vi mô</a:CourseName>
+      <a:Credits>2</a:Credits>
+      <a:TuitionPerCredit>380000</a:TuitionPerCredit>
+    </a:Course>
+    <a:Course>
+      <a:CourseId>SKD1108</a:CourseId>
+      <a:CourseName>Kỹ năng làm việc nhóm</a:CourseName>
+      <a:Credits>1</a:Credits>
+      <a:TuitionPerCredit>350000</a:TuitionPerCredit>
+    </a:Course>
+    <a:Course>
+      <a:CourseId>INT1450</a:CourseId>
+      <a:CourseName>Thực hành lập trình Python</a:CourseName>
+      <a:Credits>2</a:Credits>
+      <a:TuitionPerCredit>560000</a:TuitionPerCredit>
+    </a:Course>
+  </a:Courses>
+</a:AcademicRegistration>

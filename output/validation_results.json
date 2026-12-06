@@ -1,0 +1,1981 @@
+{
+  "total": 15,
+  "as_expected": 15,
+  "generated_at": "2026-12-06T21:32:09+07:00",
+  "rows": [
+    {
+      "group": "valid",
+      "label": "Hợp lệ",
+      "name": "valid_01_tran_van_hoang.xml",
+      "path": "data/valid/valid_01_tran_van_hoang.xml",
+      "expected": "Pipeline chạy hết, không lỗi",
+      "failed_step": null,
+      "verdict": true,
+      "statuses": {
+        "parse": "pass",
+        "xsd_a": "pass",
+        "rules": "pass",
+        "xslt": "pass",
+        "xsd_f": "pass",
+        "recon": "pass"
+      },
+      "steps": [
+        {
+          "id": "parse",
+          "name": "Parse XML",
+          "desc": "XML Parser kiểm tra well-formed",
+          "status": "pass",
+          "ms": 0.4,
+          "message": "Tài liệu well-formed (đúng cú pháp XML).",
+          "errors": [],
+          "rules": []
+        },
+        {
+          "id": "xsd_a",
+          "name": "Academic XSD",
+          "desc": "Cấu trúc · kiểu dữ liệu · ràng buộc",
+          "status": "pass",
+          "ms": 1.5,
+          "message": "Hợp lệ theo academic.xsd.",
+          "errors": [],
+          "rules": []
+        },
+        {
+          "id": "rules",
+          "name": "Quy tắc nghiệp vụ",
+          "desc": "Phần ngoài khả năng của XSD",
+          "status": "pass",
+          "ms": 1.5,
+          "message": "Đạt cả 4 quy tắc nghiệp vụ.",
+          "errors": [],
+          "rules": [
+            {
+              "id": "BR-01",
+              "title": "Tổng tín chỉ trong học kỳ ≤ 24",
+              "status": "pass",
+              "detail": "Tổng tín chỉ đăng ký = 13 (trong trần 24).",
+              "line": null
+            },
+            {
+              "id": "BR-02",
+              "title": "SemesterId khớp SemesterName",
+              "status": "pass",
+              "detail": "Khớp: «Học kỳ 1 năm học 2026-2027».",
+              "line": null
+            },
+            {
+              "id": "BR-03",
+              "title": "Học phần khớp danh mục (tên, tín chỉ, đơn giá)",
+              "status": "pass",
+              "detail": "Tất cả 5 học phần khớp danh mục.",
+              "line": null
+            },
+            {
+              "id": "BR-04",
+              "title": "Chỉ đăng ký APPROVED mới được lập hóa đơn",
+              "status": "pass",
+              "detail": "Trạng thái = APPROVED.",
+              "line": null
+            }
+          ]
+        },
+        {
+          "id": "xslt",
+          "name": "XSLT",
+          "desc": "Academic → Finance",
+          "status": "pass",
+          "ms": 1.0,
+          "message": "Đã tạo Finance XML (2026 byte).",
+          "errors": [],
+          "rules": []
+        },
+        {
+          "id": "xsd_f",
+          "name": "Finance XSD",
+          "desc": "Kiểm tra kết quả chuyển đổi",
+          "status": "pass",
+          "ms": 1.1,
+          "message": "Hợp lệ theo finance.xsd.",
+          "errors": [],
+          "rules": []
+        },
+        {
+          "id": "recon",
+          "name": "Đối soát số tiền",
+          "desc": "Σ Amount = TotalAmount",
+          "status": "pass",
+          "ms": 0.8,
+          "message": "Đạt cả 5 phép đối soát.",
+          "errors": [],
+          "rules": [
+            {
+              "id": "RC-01",
+              "title": "Amount = Quantity × UnitPrice (từng dòng)",
+              "status": "pass",
+              "detail": "Đúng cho 5 dòng."
+            },
+            {
+              "id": "RC-02",
+              "title": "TotalAmount = Σ Amount",
+              "status": "pass",
+              "detail": "TotalAmount = 6350000.00 ; Σ Amount = 6350000.00."
+            },
+            {
+              "id": "RC-03",
+              "title": "TotalQuantity = Σ Quantity",
+              "status": "pass",
+              "detail": "TotalQuantity = 13 ; Σ Quantity = 13."
+            },
+            {
+              "id": "RC-04",
+              "title": "Số dòng hóa đơn = số học phần nguồn",
+              "status": "pass",
+              "detail": "5 học phần → 5 dòng."
+            },
+            {
+              "id": "RC-05",
+              "title": "Mã khách hàng và mã đăng ký nguồn được bảo toàn",
+              "status": "pass",
+              "detail": "CustomerCode/StudentId và sourceRegistrationId trùng nhau."
+            }
+          ]
+        }
+      ],
+      "invoice": {
+        "invoiceId": "INV-B24DCCC130-20261",
+        "sourceRegistrationId": "REG202608200001",
+        "currency": "VND",
+        "issueDate": "2026-08-20",
+        "customer": {
+          "code": "B24DCCC130",
+          "name": "Trần Văn Hoàng",
+          "email": "b24dccc130@stu.ptit.edu.vn"
+        },
+        "period": {
+          "code": "20261",
+          "name": "Học kỳ 1 năm học 2026-2027"
+        },
+        "lines": [
+          {
+            "no": "1",
+            "code": "INT1448",
+            "description": "Tích hợp hệ thống",
+            "quantity": "3",
+            "unitPrice": "520000.00",
+            "amount": "1560000.00"
+          },
+          {
+            "no": "2",
+            "code": "INT1434",
+            "description": "Lập trình web",
+            "quantity": "3",
+            "unitPrice": "520000.00",
+            "amount": "1560000.00"
+          },
+          {
+            "no": "3",
+            "code": "INT1313",
+            "description": "Cơ sở dữ liệu",
+            "quantity": "3",
+            "unitPrice": "480000.00",
+            "amount": "1440000.00"
+          },
+          {
+            "no": "4",
+            "code": "INT1306",
+            "description": "Cấu trúc dữ liệu và giải thuật",
+            "quantity": "3",
+            "unitPrice": "480000.00",
+            "amount": "1440000.00"
+          },
+          {
+            "no": "5",
+            "code": "SKD1108",
+            "description": "Kỹ năng làm việc nhóm",
+            "quantity": "1",
+            "unitPrice": "350000.00",
+            "amount": "350000.00"
+          }
+        ],
+        "totalQuantity": "13",
+        "totalAmount": "6350000.00",
+        "status": "UNPAID"
+      },
+      "finance_file": "output/finance/valid_01_tran_van_hoang.finance.xml"
+    },
+    {
+      "group": "valid",
+      "label": "Hợp lệ",
+      "name": "valid_02_single_course.xml",
+      "path": "data/valid/valid_02_single_course.xml",
+      "expected": "Pipeline chạy hết, không lỗi",
+      "failed_step": null,
+      "verdict": true,
+      "statuses": {
+        "parse": "pass",
+        "xsd_a": "pass",
+        "rules": "pass",
+        "xslt": "pass",
+        "xsd_f": "pass",
+        "recon": "pass"
+      },
+      "steps": [
+        {
+          "id": "parse",
+          "name": "Parse XML",
+          "desc": "XML Parser kiểm tra well-formed",
+          "status": "pass",
+          "ms": 0.1,
+          "message": "Tài liệu well-formed (đúng cú pháp XML).",
+          "errors": [],
+          "rules": []
+        },
+        {
+          "id": "xsd_a",
+          "name": "Academic XSD",
+          "desc": "Cấu trúc · kiểu dữ liệu · ràng buộc",
+          "status": "pass",
+          "ms": 0.8,
+          "message": "Hợp lệ theo academic.xsd.",
+          "errors": [],
+          "rules": []
+        },
+        {
+          "id": "rules",
+          "name": "Quy tắc nghiệp vụ",
+          "desc": "Phần ngoài khả năng của XSD",
+          "status": "pass",
+          "ms": 0.3,
+          "message": "Đạt cả 4 quy tắc nghiệp vụ.",
+          "errors": [],
+          "rules": [
+            {
+              "id": "BR-01",
+              "title": "Tổng tín chỉ trong học kỳ ≤ 24",
+              "status": "pass",
+              "detail": "Tổng tín chỉ đăng ký = 3 (trong trần 24).",
+              "line": null
+            },
+            {
+              "id": "BR-02",
+              "title": "SemesterId khớp SemesterName",
+              "status": "pass",
+              "detail": "Khớp: «Học kỳ 1 năm học 2026-2027».",
+              "line": null
+            },
+            {
+              "id": "BR-03",
+              "title": "Học phần khớp danh mục (tên, tín chỉ, đơn giá)",
+              "status": "pass",
+              "detail": "Tất cả 1 học phần khớp danh mục.",
+              "line": null
+            },
+            {
+              "id": "BR-04",
+              "title": "Chỉ đăng ký APPROVED mới được lập hóa đơn",
+              "status": "pass",
+              "detail": "Trạng thái = APPROVED.",
+              "line": null
+            }
+          ]
+        },
+        {
+          "id": "xslt",
+          "name": "XSLT",
+          "desc": "Academic → Finance",
+          "status": "pass",
+          "ms": 1.2,
+          "message": "Đã tạo Finance XML (970 byte).",
+          "errors": [],
+          "rules": []
+        },
+        {
+          "id": "xsd_f",
+          "name": "Finance XSD",
+          "desc": "Kiểm tra kết quả chuyển đổi",
+          "status": "pass",
+          "ms": 1.2,
+          "message": "Hợp lệ theo finance.xsd.",
+          "errors": [],
+          "rules": []
+        },
+        {
+          "id": "recon",
+          "name": "Đối soát số tiền",
+          "desc": "Σ Amount = TotalAmount",
+          "status": "pass",
+          "ms": 0.4,
+          "message": "Đạt cả 5 phép đối soát.",
+          "errors": [],
+          "rules": [
+            {
+              "id": "RC-01",
+              "title": "Amount = Quantity × UnitPrice (từng dòng)",
+              "status": "pass",
+              "detail": "Đúng cho 1 dòng."
+            },
+            {
+              "id": "RC-02",
+              "title": "TotalAmount = Σ Amount",
+              "status": "pass",
+              "detail": "TotalAmount = 1350000.00 ; Σ Amount = 1350000.00."
+            },
+            {
+              "id": "RC-03",
+              "title": "TotalQuantity = Σ Quantity",
+              "status": "pass",
+              "detail": "TotalQuantity = 3 ; Σ Quantity = 3."
+            },
+            {
+              "id": "RC-04",
+              "title": "Số dòng hóa đơn = số học phần nguồn",
+              "status": "pass",
+              "detail": "1 học phần → 1 dòng."
+            },
+            {
+              "id": "RC-05",
+              "title": "Mã khách hàng và mã đăng ký nguồn được bảo toàn",
+              "status": "pass",
+              "detail": "CustomerCode/StudentId và sourceRegistrationId trùng nhau."
+            }
+          ]
+        }
+      ],
+      "invoice": {
+        "invoiceId": "INV-B24DCCN045-20261",
+        "sourceRegistrationId": "REG202608200002",
+        "currency": "VND",
+        "issueDate": "2026-08-20",
+        "customer": {
+          "code": "B24DCCN045",
+          "name": "Lê Thu Hà",
+          "email": "b24dccn045@stu.ptit.edu.vn"
+        },
+        "period": {
+          "code": "20261",
+          "name": "Học kỳ 1 năm học 2026-2027"
+        },
+        "lines": [
+          {
+            "no": "1",
+            "code": "INT1340",
+            "description": "Nhập môn công nghệ phần mềm",
+            "quantity": "3",
+            "unitPrice": "450000.00",
+            "amount": "1350000.00"
+          }
+        ],
+        "totalQuantity": "3",
+        "totalAmount": "1350000.00",
+        "status": "UNPAID"
+      },
+      "finance_file": "output/finance/valid_02_single_course.finance.xml"
+    },
+    {
+      "group": "valid",
+      "label": "Hợp lệ",
+      "name": "valid_03_six_courses_mixed_price.xml",
+      "path": "data/valid/valid_03_six_courses_mixed_price.xml",
+      "expected": "Pipeline chạy hết, không lỗi",
+      "failed_step": null,
+      "verdict": true,
+      "statuses": {
+        "parse": "pass",
+        "xsd_a": "pass",
+        "rules": "pass",
+        "xslt": "pass",
+        "xsd_f": "pass",
+        "recon": "pass"
+      },
+      "steps": [
+        {
+          "id": "parse",
+          "name": "Parse XML",
+          "desc": "XML Parser kiểm tra well-formed",
+          "status": "pass",
+          "ms": 0.1,
+          "message": "Tài liệu well-formed (đúng cú pháp XML).",
+          "errors": [],
+          "rules": []
+        },
+        {
+          "id": "xsd_a",
+          "name": "Academic XSD",
+          "desc": "Cấu trúc · kiểu dữ liệu · ràng buộc",
+          "status": "pass",
+          "ms": 1.2,
+          "message": "Hợp lệ theo academic.xsd.",
+          "errors": [],
+          "rules": []
+        },
+        {
+          "id": "rules",
+          "name": "Quy tắc nghiệp vụ",
+          "desc": "Phần ngoài khả năng của XSD",
+          "status": "pass",
+          "ms": 1.2,
+          "message": "Đạt cả 4 quy tắc nghiệp vụ.",
+          "errors": [],
+          "rules": [
+            {
+              "id": "BR-01",
+              "title": "Tổng tín chỉ trong học kỳ ≤ 24",
+              "status": "pass",
+              "detail": "Tổng tín chỉ đăng ký = 13 (trong trần 24).",
+              "line": null
+            },
+            {
+              "id": "BR-02",
+              "title": "SemesterId khớp SemesterName",
+              "status": "pass",
+              "detail": "Khớp: «Học kỳ 1 năm học 2026-2027».",
+              "line": null
+            },
+            {
+              "id": "BR-03",
+              "title": "Học phần khớp danh mục (tên, tín chỉ, đơn giá)",
+              "status": "pass",
+              "detail": "Tất cả 6 học phần khớp danh mục.",
+              "line": null
+            },
+            {
+              "id": "BR-04",
+              "title": "Chỉ đăng ký APPROVED mới được lập hóa đơn",
+              "status": "pass",
+              "detail": "Trạng thái = APPROVED.",
+              "line": null
+            }
+          ]
+        },
+        {
+          "id": "xslt",
+          "name": "XSLT",
+          "desc": "Academic → Finance",
+          "status": "pass",
+          "ms": 1.7,
+          "message": "Đã tạo Finance XML (2270 byte).",
+          "errors": [],
+          "rules": []
+        },
+        {
+          "id": "xsd_f",
+          "name": "Finance XSD",
+          "desc": "Kiểm tra kết quả chuyển đổi",
+          "status": "pass",
+          "ms": 0.8,
+          "message": "Hợp lệ theo finance.xsd.",
+          "errors": [],
+          "rules": []
+        },
+        {
+          "id": "recon",
+          "name": "Đối soát số tiền",
+          "desc": "Σ Amount = TotalAmount",
+          "status": "pass",
+          "ms": 0.9,
+          "message": "Đạt cả 5 phép đối soát.",
+          "errors": [],
+          "rules": [
+            {
+              "id": "RC-01",
+              "title": "Amount = Quantity × UnitPrice (từng dòng)",
+              "status": "pass",
+              "detail": "Đúng cho 6 dòng."
+            },
+            {
+              "id": "RC-02",
+              "title": "TotalAmount = Σ Amount",
+              "status": "pass",
+              "detail": "TotalAmount = 5910000.00 ; Σ Amount = 5910000.00."
+            },
+            {
+              "id": "RC-03",
+              "title": "TotalQuantity = Σ Quantity",
+              "status": "pass",
+              "detail": "TotalQuantity = 13 ; Σ Quantity = 13."
+            },
+            {
+              "id": "RC-04",
+              "title": "Số dòng hóa đơn = số học phần nguồn",
+              "status": "pass",
+              "detail": "6 học phần → 6 dòng."
+            },
+            {
+              "id": "RC-05",
+              "title": "Mã khách hàng và mã đăng ký nguồn được bảo toàn",
+              "status": "pass",
+              "detail": "CustomerCode/StudentId và sourceRegistrationId trùng nhau."
+            }
+          ]
+        }
+      ],
+      "invoice": {
+        "invoiceId": "INV-B24DCAT087-20261",
+        "sourceRegistrationId": "REG202608210003",
+        "currency": "VND",
+        "issueDate": "2026-08-21",
+        "customer": {
+          "code": "B24DCAT087",
+          "name": "Phạm Quốc Bảo",
+          "email": "b24dcat087@stu.ptit.edu.vn"
+        },
+        "period": {
+          "code": "20261",
+          "name": "Học kỳ 1 năm học 2026-2027"
+        },
+        "lines": [
+          {
+            "no": "1",
+            "code": "INT1336",
+            "description": "Mạng máy tính",
+            "quantity": "3",
+            "unitPrice": "480000.00",
+            "amount": "1440000.00"
+          },
+          {
+            "no": "2",
+            "code": "INT1313",
+            "description": "Cơ sở dữ liệu",
+            "quantity": "3",
+            "unitPrice": "480000.00",
+            "amount": "1440000.00"
+          },
+          {
+            "no": "3",
+            "code": "BAS1204",
+            "description": "Xác suất thống kê",
+            "quantity": "2",
+            "unitPrice": "400000.00",
+            "amount": "800000.00"
+          },
+          {
+            "no": "4",
+            "code": "MAN1201",
+            "description": "Kinh tế vi mô",
+            "quantity": "2",
+            "unitPrice": "380000.00",
+            "amount": "760000.00"
+          },
+          {
+            "no": "5",
+            "code": "SKD1108",
+            "description": "Kỹ năng làm việc nhóm",
+            "quantity": "1",
+            "unitPrice": "350000.00",
+            "amount": "350000.00"
+          },
+          {
+            "no": "6",
+            "code": "INT1450",
+            "description": "Thực hành lập trình Python",
+            "quantity": "2",
+            "unitPrice": "560000.00",
+            "amount": "1120000.00"
+          }
+        ],
+        "totalQuantity": "13",
+        "totalAmount": "5910000.00",
+        "status": "UNPAID"
+      },
+      "finance_file": "output/finance/valid_03_six_courses_mixed_price.finance.xml"
+    },
+    {
+      "group": "valid",
+      "label": "Hợp lệ",
+      "name": "valid_04_max_24_credits.xml",
+      "path": "data/valid/valid_04_max_24_credits.xml",
+      "expected": "Pipeline chạy hết, không lỗi",
+      "failed_step": null,
+      "verdict": true,
+      "statuses": {
+        "parse": "pass",
+        "xsd_a": "pass",
+        "rules": "pass",
+        "xslt": "pass",
+        "xsd_f": "pass",
+        "recon": "pass"
+      },
+      "steps": [
+        {
+          "id": "parse",
+          "name": "Parse XML",
+          "desc": "XML Parser kiểm tra well-formed",
+          "status": "pass",
+          "ms": 0.3,
+          "message": "Tài liệu well-formed (đúng cú pháp XML).",
+          "errors": [],
+          "rules": []
+        },
+        {
+          "id": "xsd_a",
+          "name": "Academic XSD",
+          "desc": "Cấu trúc · kiểu dữ liệu · ràng buộc",
+          "status": "pass",
+          "ms": 0.9,
+          "message": "Hợp lệ theo academic.xsd.",
+          "errors": [],
+          "rules": []
+        },
+        {
+          "id": "rules",
+          "name": "Quy tắc nghiệp vụ",
+          "desc": "Phần ngoài khả năng của XSD",
+          "status": "pass",
+          "ms": 1.3,
+          "message": "Đạt cả 4 quy tắc nghiệp vụ.",
+          "errors": [],
+          "rules": [
+            {
+              "id": "BR-01",
+              "title": "Tổng tín chỉ trong học kỳ ≤ 24",
+              "status": "pass",
+              "detail": "Tổng tín chỉ đăng ký = 24 (trong trần 24).",
+              "line": null
+            },
+            {
+              "id": "BR-02",
+              "title": "SemesterId khớp SemesterName",
+              "status": "pass",
+              "detail": "Khớp: «Học kỳ 2 năm học 2025-2026».",
+              "line": null
+            },
+            {
+              "id": "BR-03",
+              "title": "Học phần khớp danh mục (tên, tín chỉ, đơn giá)",
+              "status": "pass",
+              "detail": "Tất cả 9 học phần khớp danh mục.",
+              "line": null
+            },
+            {
+              "id": "BR-04",
+              "title": "Chỉ đăng ký APPROVED mới được lập hóa đơn",
+              "status": "pass",
+              "detail": "Trạng thái = APPROVED.",
+              "line": null
+            }
+          ]
+        },
+        {
+          "id": "xslt",
+          "name": "XSLT",
+          "desc": "Academic → Finance",
+          "status": "pass",
+          "ms": 2.3,
+          "message": "Đã tạo Finance XML (3088 byte).",
+          "errors": [],
+          "rules": []
+        },
+        {
+          "id": "xsd_f",
+          "name": "Finance XSD",
+          "desc": "Kiểm tra kết quả chuyển đổi",
+          "status": "pass",
+          "ms": 3.2,
+          "message": "Hợp lệ theo finance.xsd.",
+          "errors": [],
+          "rules": []
+        },
+        {
+          "id": "recon",
+          "name": "Đối soát số tiền",
+          "desc": "Σ Amount = TotalAmount",
+          "status": "pass",
+          "ms": 1.3,
+          "message": "Đạt cả 5 phép đối soát.",
+          "errors": [],
+          "rules": [
+            {
+              "id": "RC-01",
+              "title": "Amount = Quantity × UnitPrice (từng dòng)",
+              "status": "pass",
+              "detail": "Đúng cho 9 dòng."
+            },
+            {
+              "id": "RC-02",
+              "title": "TotalAmount = Σ Amount",
+              "status": "pass",
+              "detail": "TotalAmount = 10980000.00 ; Σ Amount = 10980000.00."
+            },
+            {
+              "id": "RC-03",
+              "title": "TotalQuantity = Σ Quantity",
+              "status": "pass",
+              "detail": "TotalQuantity = 24 ; Σ Quantity = 24."
+            },
+            {
+              "id": "RC-04",
+              "title": "Số dòng hóa đơn = số học phần nguồn",
+              "status": "pass",
+              "detail": "9 học phần → 9 dòng."
+            },
+            {
+              "id": "RC-05",
+              "title": "Mã khách hàng và mã đăng ký nguồn được bảo toàn",
+              "status": "pass",
+              "detail": "CustomerCode/StudentId và sourceRegistrationId trùng nhau."
+            }
+          ]
+        }
+      ],
+      "invoice": {
+        "invoiceId": "INV-B23DCKH112-20252",
+        "sourceRegistrationId": "REG202601120007",
+        "currency": "VND",
+        "issueDate": "2026-01-12",
+        "customer": {
+          "code": "B23DCKH112",
+          "name": "Nguyễn Minh Châu",
+          "email": "b23dckh112@stu.ptit.edu.vn"
+        },
+        "period": {
+          "code": "20252",
+          "name": "Học kỳ 2 năm học 2025-2026"
+        },
+        "lines": [
+          {
+            "no": "1",
+            "code": "INT1306",
+            "description": "Cấu trúc dữ liệu và giải thuật",
+            "quantity": "3",
+            "unitPrice": "480000.00",
+            "amount": "1440000.00"
+          },
+          {
+            "no": "2",
+            "code": "INT1313",
+            "description": "Cơ sở dữ liệu",
+            "quantity": "3",
+            "unitPrice": "480000.00",
+            "amount": "1440000.00"
+          },
+          {
+            "no": "3",
+            "code": "INT1332",
+            "description": "Lập trình hướng đối tượng",
+            "quantity": "3",
+            "unitPrice": "480000.00",
+            "amount": "1440000.00"
+          },
+          {
+            "no": "4",
+            "code": "INT1336",
+            "description": "Mạng máy tính",
+            "quantity": "3",
+            "unitPrice": "480000.00",
+            "amount": "1440000.00"
+          },
+          {
+            "no": "5",
+            "code": "BAS1217",
+            "description": "Toán rời rạc 1",
+            "quantity": "3",
+            "unitPrice": "400000.00",
+            "amount": "1200000.00"
+          },
+          {
+            "no": "6",
+            "code": "BAS1201",
+            "description": "Giải tích 1",
+            "quantity": "3",
+            "unitPrice": "400000.00",
+            "amount": "1200000.00"
+          },
+          {
+            "no": "7",
+            "code": "ELE1330",
+            "description": "Xử lý tín hiệu số",
+            "quantity": "3",
+            "unitPrice": "450000.00",
+            "amount": "1350000.00"
+          },
+          {
+            "no": "8",
+            "code": "INT1450",
+            "description": "Thực hành lập trình Python",
+            "quantity": "2",
+            "unitPrice": "560000.00",
+            "amount": "1120000.00"
+          },
+          {
+            "no": "9",
+            "code": "SKD1108",
+            "description": "Kỹ năng làm việc nhóm",
+            "quantity": "1",
+            "unitPrice": "350000.00",
+            "amount": "350000.00"
+          }
+        ],
+        "totalQuantity": "24",
+        "totalAmount": "10980000.00",
+        "status": "UNPAID"
+      },
+      "finance_file": "output/finance/valid_04_max_24_credits.finance.xml"
+    },
+    {
+      "group": "valid",
+      "label": "Hợp lệ",
+      "name": "valid_05_decimal_lexical_forms.xml",
+      "path": "data/valid/valid_05_decimal_lexical_forms.xml",
+      "expected": "Pipeline chạy hết, không lỗi",
+      "failed_step": null,
+      "verdict": true,
+      "statuses": {
+        "parse": "pass",
+        "xsd_a": "pass",
+        "rules": "pass",
+        "xslt": "pass",
+        "xsd_f": "pass",
+        "recon": "pass"
+      },
+      "steps": [
+        {
+          "id": "parse",
+          "name": "Parse XML",
+          "desc": "XML Parser kiểm tra well-formed",
+          "status": "pass",
+          "ms": 0.2,
+          "message": "Tài liệu well-formed (đúng cú pháp XML).",
+          "errors": [],
+          "rules": []
+        },
+        {
+          "id": "xsd_a",
+          "name": "Academic XSD",
+          "desc": "Cấu trúc · kiểu dữ liệu · ràng buộc",
+          "status": "pass",
+          "ms": 0.8,
+          "message": "Hợp lệ theo academic.xsd.",
+          "errors": [],
+          "rules": []
+        },
+        {
+          "id": "rules",
+          "name": "Quy tắc nghiệp vụ",
+          "desc": "Phần ngoài khả năng của XSD",
+          "status": "pass",
+          "ms": 0.9,
+          "message": "Đạt cả 4 quy tắc nghiệp vụ.",
+          "errors": [],
+          "rules": [
+            {
+              "id": "BR-01",
+              "title": "Tổng tín chỉ trong học kỳ ≤ 24",
+              "status": "pass",
+              "detail": "Tổng tín chỉ đăng ký = 11 (trong trần 24).",
+              "line": null
+            },
+            {
+              "id": "BR-02",
+              "title": "SemesterId khớp SemesterName",
+              "status": "pass",
+              "detail": "Khớp: «Học kỳ 1 năm học 2026-2027».",
+              "line": null
+            },
+            {
+              "id": "BR-03",
+              "title": "Học phần khớp danh mục (tên, tín chỉ, đơn giá)",
+              "status": "pass",
+              "detail": "Tất cả 4 học phần khớp danh mục.",
+              "line": null
+            },
+            {
+              "id": "BR-04",
+              "title": "Chỉ đăng ký APPROVED mới được lập hóa đơn",
+              "status": "pass",
+              "detail": "Trạng thái = APPROVED.",
+              "line": null
+            }
+          ]
+        },
+        {
+          "id": "xslt",
+          "name": "XSLT",
+          "desc": "Academic → Finance",
+          "status": "pass",
+          "ms": 1.7,
+          "message": "Đã tạo Finance XML (1759 byte).",
+          "errors": [],
+          "rules": []
+        },
+        {
+          "id": "xsd_f",
+          "name": "Finance XSD",
+          "desc": "Kiểm tra kết quả chuyển đổi",
+          "status": "pass",
+          "ms": 1.0,
+          "message": "Hợp lệ theo finance.xsd.",
+          "errors": [],
+          "rules": []
+        },
+        {
+          "id": "recon",
+          "name": "Đối soát số tiền",
+          "desc": "Σ Amount = TotalAmount",
+          "status": "pass",
+          "ms": 1.1,
+          "message": "Đạt cả 5 phép đối soát.",
+          "errors": [],
+          "rules": [
+            {
+              "id": "RC-01",
+              "title": "Amount = Quantity × UnitPrice (từng dòng)",
+              "status": "pass",
+              "detail": "Đúng cho 4 dòng."
+            },
+            {
+              "id": "RC-02",
+              "title": "TotalAmount = Σ Amount",
+              "status": "pass",
+              "detail": "TotalAmount = 4700000.00 ; Σ Amount = 4700000.00."
+            },
+            {
+              "id": "RC-03",
+              "title": "TotalQuantity = Σ Quantity",
+              "status": "pass",
+              "detail": "TotalQuantity = 11 ; Σ Quantity = 11."
+            },
+            {
+              "id": "RC-04",
+              "title": "Số dòng hóa đơn = số học phần nguồn",
+              "status": "pass",
+              "detail": "4 học phần → 4 dòng."
+            },
+            {
+              "id": "RC-05",
+              "title": "Mã khách hàng và mã đăng ký nguồn được bảo toàn",
+              "status": "pass",
+              "detail": "CustomerCode/StudentId và sourceRegistrationId trùng nhau."
+            }
+          ]
+        }
+      ],
+      "invoice": {
+        "invoiceId": "INV-B24DCDT201-20261",
+        "sourceRegistrationId": "REG202608220004",
+        "currency": "VND",
+        "issueDate": "2026-08-22",
+        "customer": {
+          "code": "B24DCDT201",
+          "name": "Vũ Hải Đăng",
+          "email": "b24dcdt201@stu.ptit.edu.vn"
+        },
+        "period": {
+          "code": "20261",
+          "name": "Học kỳ 1 năm học 2026-2027"
+        },
+        "lines": [
+          {
+            "no": "1",
+            "code": "ELE1330",
+            "description": "Xử lý tín hiệu số",
+            "quantity": "3",
+            "unitPrice": "450000.00",
+            "amount": "1350000.00"
+          },
+          {
+            "no": "2",
+            "code": "BAS1217",
+            "description": "Toán rời rạc 1",
+            "quantity": "3",
+            "unitPrice": "400000.00",
+            "amount": "1200000.00"
+          },
+          {
+            "no": "3",
+            "code": "INT1340",
+            "description": "Nhập môn công nghệ phần mềm",
+            "quantity": "3",
+            "unitPrice": "450000.00",
+            "amount": "1350000.00"
+          },
+          {
+            "no": "4",
+            "code": "BAS1204",
+            "description": "Xác suất thống kê",
+            "quantity": "2",
+            "unitPrice": "400000.00",
+            "amount": "800000.00"
+          }
+        ],
+        "totalQuantity": "11",
+        "totalAmount": "4700000.00",
+        "status": "UNPAID"
+      },
+      "finance_file": "output/finance/valid_05_decimal_lexical_forms.finance.xml"
+    },
+    {
+      "group": "invalid",
+      "label": "Không hợp lệ",
+      "name": "invalid_01_missing_email.xml",
+      "path": "data/invalid/invalid_01_missing_email.xml",
+      "expected": "Bị từ chối ở Parse hoặc Academic XSD",
+      "failed_step": "xsd_a",
+      "verdict": true,
+      "statuses": {
+        "parse": "pass",
+        "xsd_a": "fail",
+        "rules": "skip",
+        "xslt": "skip",
+        "xsd_f": "skip",
+        "recon": "skip"
+      },
+      "steps": [
+        {
+          "id": "parse",
+          "name": "Parse XML",
+          "desc": "XML Parser kiểm tra well-formed",
+          "status": "pass",
+          "ms": 0.1,
+          "message": "Tài liệu well-formed (đúng cú pháp XML).",
+          "errors": [],
+          "rules": []
+        },
+        {
+          "id": "xsd_a",
+          "name": "Academic XSD",
+          "desc": "Cấu trúc · kiểu dữ liệu · ràng buộc",
+          "status": "fail",
+          "ms": 1.6,
+          "message": "Vi phạm 1 ràng buộc của academic.xsd.",
+          "errors": [
+            {
+              "line": 8,
+              "column": 0,
+              "message": "Element 'a:Major': This element is not expected. Expected is ( a:Email ).",
+              "path": "/a:AcademicRegistration/a:Student/a:Major",
+              "hint": "Sai thứ tự hoặc thiếu phần tử bắt buộc (xs:sequence)."
+            }
+          ],
+          "rules": []
+        },
+        {
+          "id": "rules",
+          "name": "Quy tắc nghiệp vụ",
+          "desc": "Phần ngoài khả năng của XSD",
+          "status": "skip",
+          "ms": 0,
+          "message": "Bỏ qua vì bước trước đó thất bại.",
+          "errors": [],
+          "rules": []
+        },
+        {
+          "id": "xslt",
+          "name": "XSLT",
+          "desc": "Academic → Finance",
+          "status": "skip",
+          "ms": 0,
+          "message": "Bỏ qua vì bước trước đó thất bại.",
+          "errors": [],
+          "rules": []
+        },
+        {
+          "id": "xsd_f",
+          "name": "Finance XSD",
+          "desc": "Kiểm tra kết quả chuyển đổi",
+          "status": "skip",
+          "ms": 0,
+          "message": "Bỏ qua vì bước trước đó thất bại.",
+          "errors": [],
+          "rules": []
+        },
+        {
+          "id": "recon",
+          "name": "Đối soát số tiền",
+          "desc": "Σ Amount = TotalAmount",
+          "status": "skip",
+          "ms": 0,
+          "message": "Bỏ qua vì bước trước đó thất bại.",
+          "errors": [],
+          "rules": []
+        }
+      ],
+      "invoice": null,
+      "finance_file": null
+    },
+    {
+      "group": "invalid",
+      "label": "Không hợp lệ",
+      "name": "invalid_02_credits_out_of_range.xml",
+      "path": "data/invalid/invalid_02_credits_out_of_range.xml",
+      "expected": "Bị từ chối ở Parse hoặc Academic XSD",
+      "failed_step": "xsd_a",
+      "verdict": true,
+      "statuses": {
+        "parse": "pass",
+        "xsd_a": "fail",
+        "rules": "skip",
+        "xslt": "skip",
+        "xsd_f": "skip",
+        "recon": "skip"
+      },
+      "steps": [
+        {
+          "id": "parse",
+          "name": "Parse XML",
+          "desc": "XML Parser kiểm tra well-formed",
+          "status": "pass",
+          "ms": 0.1,
+          "message": "Tài liệu well-formed (đúng cú pháp XML).",
+          "errors": [],
+          "rules": []
+        },
+        {
+          "id": "xsd_a",
+          "name": "Academic XSD",
+          "desc": "Cấu trúc · kiểu dữ liệu · ràng buộc",
+          "status": "fail",
+          "ms": 2.4,
+          "message": "Vi phạm 1 ràng buộc của academic.xsd.",
+          "errors": [
+            {
+              "line": 19,
+              "column": 0,
+              "message": "Element 'a:Credits': [facet 'maxInclusive'] The value '9' is greater than the maximum value allowed ('6').",
+              "path": "/a:AcademicRegistration/a:Courses/a:Course[1]/a:Credits",
+              "hint": "Giá trị nằm ngoài miền cho phép (facet min/max)."
+            }
+          ],
+          "rules": []
+        },
+        {
+          "id": "rules",
+          "name": "Quy tắc nghiệp vụ",
+          "desc": "Phần ngoài khả năng của XSD",
+          "status": "skip",
+          "ms": 0,
+          "message": "Bỏ qua vì bước trước đó thất bại.",
+          "errors": [],
+          "rules": []
+        },
+        {
+          "id": "xslt",
+          "name": "XSLT",
+          "desc": "Academic → Finance",
+          "status": "skip",
+          "ms": 0,
+          "message": "Bỏ qua vì bước trước đó thất bại.",
+          "errors": [],
+          "rules": []
+        },
+        {
+          "id": "xsd_f",
+          "name": "Finance XSD",
+          "desc": "Kiểm tra kết quả chuyển đổi",
+          "status": "skip",
+          "ms": 0,
+          "message": "Bỏ qua vì bước trước đó thất bại.",
+          "errors": [],
+          "rules": []
+        },
+        {
+          "id": "recon",
+          "name": "Đối soát số tiền",
+          "desc": "Σ Amount = TotalAmount",
+          "status": "skip",
+          "ms": 0,
+          "message": "Bỏ qua vì bước trước đó thất bại.",
+          "errors": [],
+          "rules": []
+        }
+      ],
+      "invoice": null,
+      "finance_file": null
+    },
+    {
+      "group": "invalid",
+      "label": "Không hợp lệ",
+      "name": "invalid_03_bad_decimal.xml",
+      "path": "data/invalid/invalid_03_bad_decimal.xml",
+      "expected": "Bị từ chối ở Parse hoặc Academic XSD",
+      "failed_step": "xsd_a",
+      "verdict": true,
+      "statuses": {
+        "parse": "pass",
+        "xsd_a": "fail",
+        "rules": "skip",
+        "xslt": "skip",
+        "xsd_f": "skip",
+        "recon": "skip"
+      },
+      "steps": [
+        {
+          "id": "parse",
+          "name": "Parse XML",
+          "desc": "XML Parser kiểm tra well-formed",
+          "status": "pass",
+          "ms": 0.1,
+          "message": "Tài liệu well-formed (đúng cú pháp XML).",
+          "errors": [],
+          "rules": []
+        },
+        {
+          "id": "xsd_a",
+          "name": "Academic XSD",
+          "desc": "Cấu trúc · kiểu dữ liệu · ràng buộc",
+          "status": "fail",
+          "ms": 0.6,
+          "message": "Vi phạm 1 ràng buộc của academic.xsd.",
+          "errors": [
+            {
+              "line": 20,
+              "column": 0,
+              "message": "Element 'a:TuitionPerCredit': '520.000đ' is not a valid value of the atomic type 'a:Money'.",
+              "path": "/a:AcademicRegistration/a:Courses/a:Course[1]/a:TuitionPerCredit",
+              "hint": "Giá trị sai kiểu dữ liệu hoặc vi phạm facet của kiểu."
+            }
+          ],
+          "rules": []
+        },
+        {
+          "id": "rules",
+          "name": "Quy tắc nghiệp vụ",
+          "desc": "Phần ngoài khả năng của XSD",
+          "status": "skip",
+          "ms": 0,
+          "message": "Bỏ qua vì bước trước đó thất bại.",
+          "errors": [],
+          "rules": []
+        },
+        {
+          "id": "xslt",
+          "name": "XSLT",
+          "desc": "Academic → Finance",
+          "status": "skip",
+          "ms": 0,
+          "message": "Bỏ qua vì bước trước đó thất bại.",
+          "errors": [],
+          "rules": []
+        },
+        {
+          "id": "xsd_f",
+          "name": "Finance XSD",
+          "desc": "Kiểm tra kết quả chuyển đổi",
+          "status": "skip",
+          "ms": 0,
+          "message": "Bỏ qua vì bước trước đó thất bại.",
+          "errors": [],
+          "rules": []
+        },
+        {
+          "id": "recon",
+          "name": "Đối soát số tiền",
+          "desc": "Σ Amount = TotalAmount",
+          "status": "skip",
+          "ms": 0,
+          "message": "Bỏ qua vì bước trước đó thất bại.",
+          "errors": [],
+          "rules": []
+        }
+      ],
+      "invoice": null,
+      "finance_file": null
+    },
+    {
+      "group": "invalid",
+      "label": "Không hợp lệ",
+      "name": "invalid_04_duplicate_course.xml",
+      "path": "data/invalid/invalid_04_duplicate_course.xml",
+      "expected": "Bị từ chối ở Parse hoặc Academic XSD",
+      "failed_step": "xsd_a",
+      "verdict": true,
+      "statuses": {
+        "parse": "pass",
+        "xsd_a": "fail",
+        "rules": "skip",
+        "xslt": "skip",
+        "xsd_f": "skip",
+        "recon": "skip"
+      },
+      "steps": [
+        {
+          "id": "parse",
+          "name": "Parse XML",
+          "desc": "XML Parser kiểm tra well-formed",
+          "status": "pass",
+          "ms": 0.1,
+          "message": "Tài liệu well-formed (đúng cú pháp XML).",
+          "errors": [],
+          "rules": []
+        },
+        {
+          "id": "xsd_a",
+          "name": "Academic XSD",
+          "desc": "Cấu trúc · kiểu dữ liệu · ràng buộc",
+          "status": "fail",
+          "ms": 0.6,
+          "message": "Vi phạm 1 ràng buộc của academic.xsd.",
+          "errors": [
+            {
+              "line": 28,
+              "column": 0,
+              "message": "Element 'a:Course': Duplicate key-sequence ['INT1313'] in unique identity-constraint 'a:uniqueCourseInRegistration'.",
+              "path": "/a:AcademicRegistration/a:Courses/a:Course[3]",
+              "hint": "Vi phạm xs:unique: giá trị bị trùng trong cùng tài liệu."
+            }
+          ],
+          "rules": []
+        },
+        {
+          "id": "rules",
+          "name": "Quy tắc nghiệp vụ",
+          "desc": "Phần ngoài khả năng của XSD",
+          "status": "skip",
+          "ms": 0,
+          "message": "Bỏ qua vì bước trước đó thất bại.",
+          "errors": [],
+          "rules": []
+        },
+        {
+          "id": "xslt",
+          "name": "XSLT",
+          "desc": "Academic → Finance",
+          "status": "skip",
+          "ms": 0,
+          "message": "Bỏ qua vì bước trước đó thất bại.",
+          "errors": [],
+          "rules": []
+        },
+        {
+          "id": "xsd_f",
+          "name": "Finance XSD",
+          "desc": "Kiểm tra kết quả chuyển đổi",
+          "status": "skip",
+          "ms": 0,
+          "message": "Bỏ qua vì bước trước đó thất bại.",
+          "errors": [],
+          "rules": []
+        },
+        {
+          "id": "recon",
+          "name": "Đối soát số tiền",
+          "desc": "Σ Amount = TotalAmount",
+          "status": "skip",
+          "ms": 0,
+          "message": "Bỏ qua vì bước trước đó thất bại.",
+          "errors": [],
+          "rules": []
+        }
+      ],
+      "invoice": null,
+      "finance_file": null
+    },
+    {
+      "group": "invalid",
+      "label": "Không hợp lệ",
+      "name": "invalid_05_wrong_namespace.xml",
+      "path": "data/invalid/invalid_05_wrong_namespace.xml",
+      "expected": "Bị từ chối ở Parse hoặc Academic XSD",
+      "failed_step": "xsd_a",
+      "verdict": true,
+      "statuses": {
+        "parse": "pass",
+        "xsd_a": "fail",
+        "rules": "skip",
+        "xslt": "skip",
+        "xsd_f": "skip",
+        "recon": "skip"
+      },
+      "steps": [
+        {
+          "id": "parse",
+          "name": "Parse XML",
+          "desc": "XML Parser kiểm tra well-formed",
+          "status": "pass",
+          "ms": 0.1,
+          "message": "Tài liệu well-formed (đúng cú pháp XML).",
+          "errors": [],
+          "rules": []
+        },
+        {
+          "id": "xsd_a",
+          "name": "Academic XSD",
+          "desc": "Cấu trúc · kiểu dữ liệu · ràng buộc",
+          "status": "fail",
+          "ms": 1.1,
+          "message": "Vi phạm 1 ràng buộc của academic.xsd.",
+          "errors": [
+            {
+              "line": 4,
+              "column": 0,
+              "message": "Element '{http://ptit.edu.vn/academic/v2}AcademicRegistration': No matching global declaration available for the validation root.",
+              "path": "/a:AcademicRegistration",
+              "hint": "Phần tử gốc/namespace không được lược đồ khai báo."
+            }
+          ],
+          "rules": []
+        },
+        {
+          "id": "rules",
+          "name": "Quy tắc nghiệp vụ",
+          "desc": "Phần ngoài khả năng của XSD",
+          "status": "skip",
+          "ms": 0,
+          "message": "Bỏ qua vì bước trước đó thất bại.",
+          "errors": [],
+          "rules": []
+        },
+        {
+          "id": "xslt",
+          "name": "XSLT",
+          "desc": "Academic → Finance",
+          "status": "skip",
+          "ms": 0,
+          "message": "Bỏ qua vì bước trước đó thất bại.",
+          "errors": [],
+          "rules": []
+        },
+        {
+          "id": "xsd_f",
+          "name": "Finance XSD",
+          "desc": "Kiểm tra kết quả chuyển đổi",
+          "status": "skip",
+          "ms": 0,
+          "message": "Bỏ qua vì bước trước đó thất bại.",
+          "errors": [],
+          "rules": []
+        },
+        {
+          "id": "recon",
+          "name": "Đối soát số tiền",
+          "desc": "Σ Amount = TotalAmount",
+          "status": "skip",
+          "ms": 0,
+          "message": "Bỏ qua vì bước trước đó thất bại.",
+          "errors": [],
+          "rules": []
+        }
+      ],
+      "invoice": null,
+      "finance_file": null
+    },
+    {
+      "group": "invalid",
+      "label": "Không hợp lệ",
+      "name": "invalid_06_not_well_formed.xml",
+      "path": "data/invalid/invalid_06_not_well_formed.xml",
+      "expected": "Bị từ chối ở Parse hoặc Academic XSD",
+      "failed_step": "parse",
+      "verdict": true,
+      "statuses": {
+        "parse": "fail",
+        "xsd_a": "skip",
+        "rules": "skip",
+        "xslt": "skip",
+        "xsd_f": "skip",
+        "recon": "skip"
+      },
+      "steps": [
+        {
+          "id": "parse",
+          "name": "Parse XML",
+          "desc": "XML Parser kiểm tra well-formed",
+          "status": "fail",
+          "ms": 0.4,
+          "message": "Tài liệu không well-formed – parser dừng, chưa thể kiểm tra XSD.",
+          "errors": [
+            {
+              "line": 19,
+              "column": 30,
+              "message": "Opening and ending tag mismatch: Credits line 19 and Credit",
+              "path": "",
+              "hint": "Thẻ đóng không khớp thẻ mở – XML không well-formed."
+            }
+          ],
+          "rules": []
+        },
+        {
+          "id": "xsd_a",
+          "name": "Academic XSD",
+          "desc": "Cấu trúc · kiểu dữ liệu · ràng buộc",
+          "status": "skip",
+          "ms": 0,
+          "message": "Bỏ qua vì bước trước đó thất bại.",
+          "errors": [],
+          "rules": []
+        },
+        {
+          "id": "rules",
+          "name": "Quy tắc nghiệp vụ",
+          "desc": "Phần ngoài khả năng của XSD",
+          "status": "skip",
+          "ms": 0,
+          "message": "Bỏ qua vì bước trước đó thất bại.",
+          "errors": [],
+          "rules": []
+        },
+        {
+          "id": "xslt",
+          "name": "XSLT",
+          "desc": "Academic → Finance",
+          "status": "skip",
+          "ms": 0,
+          "message": "Bỏ qua vì bước trước đó thất bại.",
+          "errors": [],
+          "rules": []
+        },
+        {
+          "id": "xsd_f",
+          "name": "Finance XSD",
+          "desc": "Kiểm tra kết quả chuyển đổi",
+          "status": "skip",
+          "ms": 0,
+          "message": "Bỏ qua vì bước trước đó thất bại.",
+          "errors": [],
+          "rules": []
+        },
+        {
+          "id": "recon",
+          "name": "Đối soát số tiền",
+          "desc": "Σ Amount = TotalAmount",
+          "status": "skip",
+          "ms": 0,
+          "message": "Bỏ qua vì bước trước đó thất bại.",
+          "errors": [],
+          "rules": []
+        }
+      ],
+      "invoice": null,
+      "finance_file": null
+    },
+    {
+      "group": "rules",
+      "label": "Hợp lệ XSD – vi phạm nghiệp vụ",
+      "name": "rule_01_over_24_credits.xml",
+      "path": "data/business_rules/rule_01_over_24_credits.xml",
+      "expected": "Qua XSD nhưng bị chặn ở quy tắc nghiệp vụ",
+      "failed_step": "rules",
+      "verdict": true,
+      "statuses": {
+        "parse": "pass",
+        "xsd_a": "pass",
+        "rules": "fail",
+        "xslt": "skip",
+        "xsd_f": "skip",
+        "recon": "skip"
+      },
+      "steps": [
+        {
+          "id": "parse",
+          "name": "Parse XML",
+          "desc": "XML Parser kiểm tra well-formed",
+          "status": "pass",
+          "ms": 0.1,
+          "message": "Tài liệu well-formed (đúng cú pháp XML).",
+          "errors": [],
+          "rules": []
+        },
+        {
+          "id": "xsd_a",
+          "name": "Academic XSD",
+          "desc": "Cấu trúc · kiểu dữ liệu · ràng buộc",
+          "status": "pass",
+          "ms": 1.1,
+          "message": "Hợp lệ theo academic.xsd.",
+          "errors": [],
+          "rules": []
+        },
+        {
+          "id": "rules",
+          "name": "Quy tắc nghiệp vụ",
+          "desc": "Phần ngoài khả năng của XSD",
+          "status": "fail",
+          "ms": 2.0,
+          "message": "Vi phạm 1/4 quy tắc nghiệp vụ mà XSD không kiểm tra được. Pipeline dừng, không lập hóa đơn.",
+          "errors": [],
+          "rules": [
+            {
+              "id": "BR-01",
+              "title": "Tổng tín chỉ trong học kỳ ≤ 24",
+              "status": "fail",
+              "detail": "Tổng tín chỉ đăng ký = 27 (vượt trần 24).",
+              "line": 15
+            },
+            {
+              "id": "BR-02",
+              "title": "SemesterId khớp SemesterName",
+              "status": "pass",
+              "detail": "Khớp: «Học kỳ 1 năm học 2026-2027».",
+              "line": null
+            },
+            {
+              "id": "BR-03",
+              "title": "Học phần khớp danh mục (tên, tín chỉ, đơn giá)",
+              "status": "pass",
+              "detail": "Tất cả 9 học phần khớp danh mục.",
+              "line": null
+            },
+            {
+              "id": "BR-04",
+              "title": "Chỉ đăng ký APPROVED mới được lập hóa đơn",
+              "status": "pass",
+              "detail": "Trạng thái = APPROVED.",
+              "line": null
+            }
+          ]
+        },
+        {
+          "id": "xslt",
+          "name": "XSLT",
+          "desc": "Academic → Finance",
+          "status": "skip",
+          "ms": 0,
+          "message": "Bỏ qua vì bước trước đó thất bại.",
+          "errors": [],
+          "rules": []
+        },
+        {
+          "id": "xsd_f",
+          "name": "Finance XSD",
+          "desc": "Kiểm tra kết quả chuyển đổi",
+          "status": "skip",
+          "ms": 0,
+          "message": "Bỏ qua vì bước trước đó thất bại.",
+          "errors": [],
+          "rules": []
+        },
+        {
+          "id": "recon",
+          "name": "Đối soát số tiền",
+          "desc": "Σ Amount = TotalAmount",
+          "status": "skip",
+          "ms": 0,
+          "message": "Bỏ qua vì bước trước đó thất bại.",
+          "errors": [],
+          "rules": []
+        }
+      ],
+      "invoice": null,
+      "finance_file": null
+    },
+    {
+      "group": "rules",
+      "label": "Hợp lệ XSD – vi phạm nghiệp vụ",
+      "name": "rule_02_semester_mismatch.xml",
+      "path": "data/business_rules/rule_02_semester_mismatch.xml",
+      "expected": "Qua XSD nhưng bị chặn ở quy tắc nghiệp vụ",
+      "failed_step": "rules",
+      "verdict": true,
+      "statuses": {
+        "parse": "pass",
+        "xsd_a": "pass",
+        "rules": "fail",
+        "xslt": "skip",
+        "xsd_f": "skip",
+        "recon": "skip"
+      },
+      "steps": [
+        {
+          "id": "parse",
+          "name": "Parse XML",
+          "desc": "XML Parser kiểm tra well-formed",
+          "status": "pass",
+          "ms": 0.1,
+          "message": "Tài liệu well-formed (đúng cú pháp XML).",
+          "errors": [],
+          "rules": []
+        },
+        {
+          "id": "xsd_a",
+          "name": "Academic XSD",
+          "desc": "Cấu trúc · kiểu dữ liệu · ràng buộc",
+          "status": "pass",
+          "ms": 1.0,
+          "message": "Hợp lệ theo academic.xsd.",
+          "errors": [],
+          "rules": []
+        },
+        {
+          "id": "rules",
+          "name": "Quy tắc nghiệp vụ",
+          "desc": "Phần ngoài khả năng của XSD",
+          "status": "fail",
+          "ms": 0.7,
+          "message": "Vi phạm 1/4 quy tắc nghiệp vụ mà XSD không kiểm tra được. Pipeline dừng, không lập hóa đơn.",
+          "errors": [],
+          "rules": [
+            {
+              "id": "BR-01",
+              "title": "Tổng tín chỉ trong học kỳ ≤ 24",
+              "status": "pass",
+              "detail": "Tổng tín chỉ đăng ký = 6 (trong trần 24).",
+              "line": null
+            },
+            {
+              "id": "BR-02",
+              "title": "SemesterId khớp SemesterName",
+              "status": "fail",
+              "detail": "SemesterId 20261 tương ứng «Học kỳ 1 năm học 2026-2027» nhưng tài liệu ghi «Học kỳ 2 năm học 2025-2026».",
+              "line": 11
+            },
+            {
+              "id": "BR-03",
+              "title": "Học phần khớp danh mục (tên, tín chỉ, đơn giá)",
+              "status": "pass",
+              "detail": "Tất cả 2 học phần khớp danh mục.",
+              "line": null
+            },
+            {
+              "id": "BR-04",
+              "title": "Chỉ đăng ký APPROVED mới được lập hóa đơn",
+              "status": "pass",
+              "detail": "Trạng thái = APPROVED.",
+              "line": null
+            }
+          ]
+        },
+        {
+          "id": "xslt",
+          "name": "XSLT",
+          "desc": "Academic → Finance",
+          "status": "skip",
+          "ms": 0,
+          "message": "Bỏ qua vì bước trước đó thất bại.",
+          "errors": [],
+          "rules": []
+        },
+        {
+          "id": "xsd_f",
+          "name": "Finance XSD",
+          "desc": "Kiểm tra kết quả chuyển đổi",
+          "status": "skip",
+          "ms": 0,
+          "message": "Bỏ qua vì bước trước đó thất bại.",
+          "errors": [],
+          "rules": []
+        },
+        {
+          "id": "recon",
+          "name": "Đối soát số tiền",
+          "desc": "Σ Amount = TotalAmount",
+          "status": "skip",
+          "ms": 0,
+          "message": "Bỏ qua vì bước trước đó thất bại.",
+          "errors": [],
+          "rules": []
+        }
+      ],
+      "invoice": null,
+      "finance_file": null
+    },
+    {
+      "group": "rules",
+      "label": "Hợp lệ XSD – vi phạm nghiệp vụ",
+      "name": "rule_03_price_not_in_catalog.xml",
+      "path": "data/business_rules/rule_03_price_not_in_catalog.xml",
+      "expected": "Qua XSD nhưng bị chặn ở quy tắc nghiệp vụ",
+      "failed_step": "rules",
+      "verdict": true,
+      "statuses": {
+        "parse": "pass",
+        "xsd_a": "pass",
+        "rules": "fail",
+        "xslt": "skip",
+        "xsd_f": "skip",
+        "recon": "skip"
+      },
+      "steps": [
+        {
+          "id": "parse",
+          "name": "Parse XML",
+          "desc": "XML Parser kiểm tra well-formed",
+          "status": "pass",
+          "ms": 0.1,
+          "message": "Tài liệu well-formed (đúng cú pháp XML).",
+          "errors": [],
+          "rules": []
+        },
+        {
+          "id": "xsd_a",
+          "name": "Academic XSD",
+          "desc": "Cấu trúc · kiểu dữ liệu · ràng buộc",
+          "status": "pass",
+          "ms": 1.2,
+          "message": "Hợp lệ theo academic.xsd.",
+          "errors": [],
+          "rules": []
+        },
+        {
+          "id": "rules",
+          "name": "Quy tắc nghiệp vụ",
+          "desc": "Phần ngoài khả năng của XSD",
+          "status": "fail",
+          "ms": 0.8,
+          "message": "Vi phạm 1/4 quy tắc nghiệp vụ mà XSD không kiểm tra được. Pipeline dừng, không lập hóa đơn.",
+          "errors": [],
+          "rules": [
+            {
+              "id": "BR-01",
+              "title": "Tổng tín chỉ trong học kỳ ≤ 24",
+              "status": "pass",
+              "detail": "Tổng tín chỉ đăng ký = 9 (trong trần 24).",
+              "line": null
+            },
+            {
+              "id": "BR-02",
+              "title": "SemesterId khớp SemesterName",
+              "status": "pass",
+              "detail": "Khớp: «Học kỳ 1 năm học 2026-2027».",
+              "line": null
+            },
+            {
+              "id": "BR-03",
+              "title": "Học phần khớp danh mục (tên, tín chỉ, đơn giá)",
+              "status": "fail",
+              "detail": "INT1313 sai đơn giá 150000 (danh mục: 480000); INT9999 không có trong danh mục.",
+              "line": 22
+            },
+            {
+              "id": "BR-04",
+              "title": "Chỉ đăng ký APPROVED mới được lập hóa đơn",
+              "status": "pass",
+              "detail": "Trạng thái = APPROVED.",
+              "line": null
+            }
+          ]
+        },
+        {
+          "id": "xslt",
+          "name": "XSLT",
+          "desc": "Academic → Finance",
+          "status": "skip",
+          "ms": 0,
+          "message": "Bỏ qua vì bước trước đó thất bại.",
+          "errors": [],
+          "rules": []
+        },
+        {
+          "id": "xsd_f",
+          "name": "Finance XSD",
+          "desc": "Kiểm tra kết quả chuyển đổi",
+          "status": "skip",
+          "ms": 0,
+          "message": "Bỏ qua vì bước trước đó thất bại.",
+          "errors": [],
+          "rules": []
+        },
+        {
+          "id": "recon",
+          "name": "Đối soát số tiền",
+          "desc": "Σ Amount = TotalAmount",
+          "status": "skip",
+          "ms": 0,
+          "message": "Bỏ qua vì bước trước đó thất bại.",
+          "errors": [],
+          "rules": []
+        }
+      ],
+      "invoice": null,
+      "finance_file": null
+    },
+    {
+      "group": "rules",
+      "label": "Hợp lệ XSD – vi phạm nghiệp vụ",
+      "name": "rule_04_registration_pending.xml",
+      "path": "data/business_rules/rule_04_registration_pending.xml",
+      "expected": "Qua XSD nhưng bị chặn ở quy tắc nghiệp vụ",
+      "failed_step": "rules",
+      "verdict": true,
+      "statuses": {
+        "parse": "pass",
+        "xsd_a": "pass",
+        "rules": "fail",
+        "xslt": "skip",
+        "xsd_f": "skip",
+        "recon": "skip"
+      },
+      "steps": [
+        {
+          "id": "parse",
+          "name": "Parse XML",
+          "desc": "XML Parser kiểm tra well-formed",
+          "status": "pass",
+          "ms": 0.1,
+          "message": "Tài liệu well-formed (đúng cú pháp XML).",
+          "errors": [],
+          "rules": []
+        },
+        {
+          "id": "xsd_a",
+          "name": "Academic XSD",
+          "desc": "Cấu trúc · kiểu dữ liệu · ràng buộc",
+          "status": "pass",
+          "ms": 1.2,
+          "message": "Hợp lệ theo academic.xsd.",
+          "errors": [],
+          "rules": []
+        },
+        {
+          "id": "rules",
+          "name": "Quy tắc nghiệp vụ",
+          "desc": "Phần ngoài khả năng của XSD",
+          "status": "fail",
+          "ms": 0.6,
+          "message": "Vi phạm 1/4 quy tắc nghiệp vụ mà XSD không kiểm tra được. Pipeline dừng, không lập hóa đơn.",
+          "errors": [],
+          "rules": [
+            {
+              "id": "BR-01",
+              "title": "Tổng tín chỉ trong học kỳ ≤ 24",
+              "status": "pass",
+              "detail": "Tổng tín chỉ đăng ký = 6 (trong trần 24).",
+              "line": null
+            },
+            {
+              "id": "BR-02",
+              "title": "SemesterId khớp SemesterName",
+              "status": "pass",
+              "detail": "Khớp: «Học kỳ 1 năm học 2026-2027».",
+              "line": null
+            },
+            {
+              "id": "BR-03",
+              "title": "Học phần khớp danh mục (tên, tín chỉ, đơn giá)",
+              "status": "pass",
+              "detail": "Tất cả 2 học phần khớp danh mục.",
+              "line": null
+            },
+            {
+              "id": "BR-04",
+              "title": "Chỉ đăng ký APPROVED mới được lập hóa đơn",
+              "status": "fail",
+              "detail": "Trạng thái = PENDING.",
+              "line": 4
+            }
+          ]
+        },
+        {
+          "id": "xslt",
+          "name": "XSLT",
+          "desc": "Academic → Finance",
+          "status": "skip",
+          "ms": 0,
+          "message": "Bỏ qua vì bước trước đó thất bại.",
+          "errors": [],
+          "rules": []
+        },
+        {
+          "id": "xsd_f",
+          "name": "Finance XSD",
+          "desc": "Kiểm tra kết quả chuyển đổi",
+          "status": "skip",
+          "ms": 0,
+          "message": "Bỏ qua vì bước trước đó thất bại.",
+          "errors": [],
+          "rules": []
+        },
+        {
+          "id": "recon",
+          "name": "Đối soát số tiền",
+          "desc": "Σ Amount = TotalAmount",
+          "status": "skip",
+          "ms": 0,
+          "message": "Bỏ qua vì bước trước đó thất bại.",
+          "errors": [],
+          "rules": []
+        }
+      ],
+      "invoice": null,
+      "finance_file": null
+    }
+  ]
+}

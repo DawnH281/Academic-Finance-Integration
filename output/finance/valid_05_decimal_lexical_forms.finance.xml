@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<f:FinanceInvoice xmlns:f="http://ptit.edu.vn/finance" invoiceId="INV-B24DCDT201-20261" sourceRegistrationId="REG202608220004" currency="VND" issueDate="2026-08-22">
+  <f:Customer>
+    <f:CustomerCode>B24DCDT201</f:CustomerCode>
+    <f:CustomerName>Vũ Hải Đăng</f:CustomerName>
+    <f:ContactEmail>b24dcdt201@stu.ptit.edu.vn</f:ContactEmail>
+  </f:Customer>
+  <f:BillingPeriod code="20261">Học kỳ 1 năm học 2026-2027</f:BillingPeriod>
+  <f:LineItems>
+    <f:Line no="1">
+      <f:ItemCode>ELE1330</f:ItemCode>
+      <f:Description>Xử lý tín hiệu số</f:Description>
+      <f:Quantity unit="credit">3</f:Quantity>
+      <f:UnitPrice>450000.00</f:UnitPrice>
+      <f:Amount>1350000.00</f:Amount>
+    </f:Line>
+    <f:Line no="2">
+      <f:ItemCode>BAS1217</f:ItemCode>
+      <f:Description>Toán rời rạc 1</f:Description>
+      <f:Quantity unit="credit">3</f:Quantity>
+      <f:UnitPrice>400000.00</f:UnitPrice>
+      <f:Amount>1200000.00</f:Amount>
+    </f:Line>
+    <f:Line no="3">
+      <f:ItemCode>INT1340</f:ItemCode>
+      <f:Description>Nhập môn công nghệ phần mềm</f:Description>
+      <f:Quantity unit="credit">3</f:Quantity>
+      <f:UnitPrice>450000.00</f:UnitPrice>
+      <f:Amount>1350000.00</f:Amount>
+    </f:Line>
+    <f:Line no="4">
+      <f:ItemCode>BAS1204</f:ItemCode>
+      <f:Description>Xác suất thống kê</f:Description>
+      <f:Quantity unit="credit">2</f:Quantity>
+      <f:UnitPrice>400000.00</f:UnitPrice>
+      <f:Amount>800000.00</f:Amount>
+    </f:Line>
+  </f:LineItems>
+  <f:Summary>
+    <f:TotalQuantity>11</f:TotalQuantity>
+    <f:TotalAmount>4700000.00</f:TotalAmount>
+  </f:Summary>
+  <f:PaymentStatus>UNPAID</f:PaymentStatus>
+</f:FinanceInvoice>

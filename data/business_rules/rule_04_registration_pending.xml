@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- HỢP LỆ THEO XSD nhưng VI PHẠM BR-04: đăng ký đang PENDING, chưa được duyệt nên chưa được lập hóa đơn. -->
+<a:AcademicRegistration xmlns:a="http://ptit.edu.vn/academic"
+    registrationId="REG202608240204" createdAt="2026-08-24T08:30:00+07:00" status="PENDING">
+  <a:Student>
+    <a:StudentId>B24DCCC155</a:StudentId>
+    <a:FullName>Đỗ Khánh Linh</a:FullName>
+    <a:Email>b24dccc155@stu.ptit.edu.vn</a:Email>
+    <a:Major>Công nghệ thông tin</a:Major>
+  </a:Student>
+  <a:Semester>
+    <a:SemesterId>20261</a:SemesterId>
+    <a:SemesterName>Học kỳ 1 năm học 2026-2027</a:SemesterName>
+  </a:Semester>
+  <a:Courses>
+    <a:Course>
+      <a:CourseId>INT1448</a:CourseId>
+      <a:CourseName>Tích hợp hệ thống</a:CourseName>
+      <a:Credits>3</a:Credits>
+      <a:TuitionPerCredit>520000</a:TuitionPerCredit>
+    </a:Course>
+    <a:Course>
+      <a:CourseId>INT1313</a:CourseId>
+      <a:CourseName>Cơ sở dữ liệu</a:CourseName>
+      <a:Credits>3</a:Credits>
+      <a:TuitionPerCredit>480000</a:TuitionPerCredit>
+    </a:Course>
+  </a:Courses>
+</a:AcademicRegistration>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- HỢP LỆ: biên dưới – chỉ một học phần (minOccurs=1). -->
+<a:AcademicRegistration xmlns:a="http://ptit.edu.vn/academic"
+    registrationId="REG202608200002" createdAt="2026-08-20T09:02:11+07:00" status="APPROVED">
+  <a:Student>
+    <a:StudentId>B24DCCN045</a:StudentId>
+    <a:FullName>Lê Thu Hà</a:FullName>
+    <a:Email>b24dccn045@stu.ptit.edu.vn</a:Email>
+    <a:Major>Công nghệ thông tin</a:Major>
+  </a:Student>
+  <a:Semester>
+    <a:SemesterId>20261</a:SemesterId>
+    <a:SemesterName>Học kỳ 1 năm học 2026-2027</a:SemesterName>
+  </a:Semester>
+  <a:Courses>
+    <a:Course>
+      <a:CourseId>INT1340</a:CourseId>
+      <a:CourseName>Nhập môn công nghệ phần mềm</a:CourseName>
+      <a:Credits>3</a:Credits>
+      <a:TuitionPerCredit>450000</a:TuitionPerCredit>
+    </a:Course>
+  </a:Courses>
+</a:AcademicRegistration>

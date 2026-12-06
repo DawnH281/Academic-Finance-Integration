@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<f:FinanceInvoice xmlns:f="http://ptit.edu.vn/finance" invoiceId="INV-B24DCAT087-20261" sourceRegistrationId="REG202608210003" currency="VND" issueDate="2026-08-21">
+  <f:Customer>
+    <f:CustomerCode>B24DCAT087</f:CustomerCode>
+    <f:CustomerName>Phạm Quốc Bảo</f:CustomerName>
+    <f:ContactEmail>b24dcat087@stu.ptit.edu.vn</f:ContactEmail>
+  </f:Customer>
+  <f:BillingPeriod code="20261">Học kỳ 1 năm học 2026-2027</f:BillingPeriod>
+  <f:LineItems>
+    <f:Line no="1">
+      <f:ItemCode>INT1336</f:ItemCode>
+      <f:Description>Mạng máy tính</f:Description>
+      <f:Quantity unit="credit">3</f:Quantity>
+      <f:UnitPrice>480000.00</f:UnitPrice>
+      <f:Amount>1440000.00</f:Amount>
+    </f:Line>
+    <f:Line no="2">
+      <f:ItemCode>INT1313</f:ItemCode>
+      <f:Description>Cơ sở dữ liệu</f:Description>
+      <f:Quantity unit="credit">3</f:Quantity>
+      <f:UnitPrice>480000.00</f:UnitPrice>
+      <f:Amount>1440000.00</f:Amount>
+    </f:Line>
+    <f:Line no="3">
+      <f:ItemCode>BAS1204</f:ItemCode>
+      <f:Description>Xác suất thống kê</f:Description>
+      <f:Quantity unit="credit">2</f:Quantity>
+      <f:UnitPrice>400000.00</f:UnitPrice>
+      <f:Amount>800000.00</f:Amount>
+    </f:Line>
+    <f:Line no="4">
+      <f:ItemCode>MAN1201</f:ItemCode>
+      <f:Description>Kinh tế vi mô</f:Description>
+      <f:Quantity unit="credit">2</f:Quantity>
+      <f:UnitPrice>380000.00</f:UnitPrice>
+      <f:Amount>760000.00</f:Amount>
+    </f:Line>
+    <f:Line no="5">
+      <f:ItemCode>SKD1108</f:ItemCode>
+      <f:Description>Kỹ năng làm việc nhóm</f:Description>
+      <f:Quantity unit="credit">1</f:Quantity>
+      <f:UnitPrice>350000.00</f:UnitPrice>
+      <f:Amount>350000.00</f:Amount>
+    </f:Line>
+    <f:Line no="6">
+      <f:ItemCode>INT1450</f:ItemCode>
+      <f:Description>Thực hành lập trình Python</f:Description>
+      <f:Quantity unit="credit">2</f:Quantity>
+      <f:UnitPrice>560000.00</f:UnitPrice>
+      <f:Amount>1120000.00</f:Amount>
+    </f:Line>
+  </f:LineItems>
+  <f:Summary>
+    <f:TotalQuantity>13</f:TotalQuantity>
+    <f:TotalAmount>5910000.00</f:TotalAmount>
+  </f:Summary>
+  <f:PaymentStatus>UNPAID</f:PaymentStatus>
+</f:FinanceInvoice>

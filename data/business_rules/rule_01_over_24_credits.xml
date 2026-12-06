@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- HỢP LỆ THEO XSD nhưng VI PHẠM BR-01: tổng 27 tín chỉ, vượt trần 24 tín chỉ/học kỳ. -->
+<a:AcademicRegistration xmlns:a="http://ptit.edu.vn/academic"
+    registrationId="REG202608240201" createdAt="2026-08-24T08:00:00+07:00" status="APPROVED">
+  <a:Student>
+    <a:StudentId>B24DCCC155</a:StudentId>
+    <a:FullName>Đỗ Khánh Linh</a:FullName>
+    <a:Email>b24dccc155@stu.ptit.edu.vn</a:Email>
+    <a:Major>Công nghệ thông tin</a:Major>
+  </a:Student>
+  <a:Semester>
+    <a:SemesterId>20261</a:SemesterId>
+    <a:SemesterName>Học kỳ 1 năm học 2026-2027</a:SemesterName>
+  </a:Semester>
+  <a:Courses>
+    <a:Course>
+      <a:CourseId>INT1306</a:CourseId>
+      <a:CourseName>Cấu trúc dữ liệu và giải thuật</a:CourseName>
+      <a:Credits>3</a:Credits>
+      <a:TuitionPerCredit>480000</a:TuitionPerCredit>
+    </a:Course>
+    <a:Course>
+      <a:CourseId>INT1313</a:CourseId>
+      <a:CourseName>Cơ sở dữ liệu</a:CourseName>
+      <a:Credits>3</a:Credits>
+      <a:TuitionPerCredit>480000</a:TuitionPerCredit>
+    </a:Course>
+    <a:Course>
+      <a:CourseId>INT1332</a:CourseId>
+      <a:CourseName>Lập trình hướng đối tượng</a:CourseName>
+      <a:Credits>3</a:Credits>
+      <a:TuitionPerCredit>480000</a:TuitionPerCredit>
+    </a:Course>
+    <a:Course>
+      <a:CourseId>INT1336</a:CourseId>
+      <a:CourseName>Mạng máy tính</a:CourseName>
+      <a:Credits>3</a:Credits>
+      <a:TuitionPerCredit>480000</a:TuitionPerCredit>
+    </a:Course>
+    <a:Course>
+      <a:CourseId>INT1340</a:CourseId>
+      <a:CourseName>Nhập môn công nghệ phần mềm</a:CourseName>
+      <a:Credits>3</a:Credits>
+      <a:TuitionPerCredit>450000</a:TuitionPerCredit>
+    </a:Course>
+    <a:Course>
+      <a:CourseId>INT1434</a:CourseId>
+      <a:CourseName>Lập trình web</a:CourseName>
+      <a:Credits>3</a:Credits>
+      <a:TuitionPerCredit>520000</a:TuitionPerCredit>
+    </a:Course>
+    <a:Course>
+      <a:CourseId>INT1448</a:CourseId>
+      <a:CourseName>Tích hợp hệ thống</a:CourseName>
+      <a:Credits>3</a:Credits>
+      <a:TuitionPerCredit>520000</a:TuitionPerCredit>
+    </a:Course>
+    <a:Course>
+      <a:CourseId>BAS1217</a:CourseId>
+      <a:CourseName>Toán rời rạc 1</a:CourseName>
+      <a:Credits>3</a:Credits>
+      <a:TuitionPerCredit>400000</a:TuitionPerCredit>
+    </a:Course>
+    <a:Course>
+      <a:CourseId>BAS1201</a:CourseId>
+      <a:CourseName>Giải tích 1</a:CourseName>
+      <a:Credits>3</a:Credits>
+      <a:TuitionPerCredit>400000</a:TuitionPerCredit>
+    </a:Course>
+  </a:Courses>
+</a:AcademicRegistration>
